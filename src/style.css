@@ -513,7 +513,6 @@ video {
   height: 100%;
   object-fit: contain;
 }
-output,
 .restore,
 .stage [role="status"] {
   position: absolute;
@@ -548,8 +547,7 @@ output,
 .player:not(.reading) .keys,
 .focus .keys,
 .focus .transport,
-.focus .bar,
-.focus output {
+.focus .bar {
   display: none;
 }
 .transport {

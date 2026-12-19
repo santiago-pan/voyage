@@ -169,8 +169,7 @@ let spiral;
 export function flight(R, audio, track) {
   const C = R.querySelector("canvas"),
     g = C.getContext("2d"),
-    S = R.querySelector(".keys"),
-    out = R.querySelector("output");
+    S = R.querySelector(".keys");
   const controller = new AbortController(),
     signal = controller.signal;
   let w,
@@ -320,9 +319,6 @@ export function flight(R, audio, track) {
         j % 6,
       ]);
     }
-  }
-  function section() {
-    return song.chapters.findLastIndex(([q]) => t >= q);
   }
   function scenery(T, F, horizon, project) {
     const [x, y] = horizon,
@@ -978,6 +974,7 @@ export function flight(R, audio, track) {
     if (!w || !h) return;
     const reading =
       R.classList.contains("reading") && !R.classList.contains("focus");
+    if (!reading) return;
     let str =
       '<defs><linearGradient id="elivory" x2="0" y2="1"><stop stop-color="#c5bcae"/><stop offset=".09" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2dbcc"/></linearGradient><linearGradient id="elebony" x2="0" y2="1"><stop stop-color="#423a37"/><stop offset="1" stop-color="#090808"/></linearGradient></defs>';
     function txt(xx, y, v, c, size) {
@@ -1022,52 +1019,47 @@ export function flight(R, audio, track) {
           lights.set(m.p, { strength, c });
       }
     }
-    if (reading) {
-      let lo = w < 700 ? 33 : 21,
-        hi = w < 700 ? 81 : 108,
-        white = [],
-        black = [];
-      for (let p = lo; p <= hi; p++)
-        if (semi.includes(p % 12)) white.push(p);
-        else black.push([p, white.length]);
-      let k = w / white.length;
-      function keyLight(p, x, y, width, height) {
-        const light = lights.get(p);
-        if (!light) return;
-        rect(
-          x,
-          y,
-          width,
-          height,
-          light.c +
-            Math.round(light.strength * 255)
-              .toString(16)
-              .padStart(2, "0"),
-        );
-      }
-      rect(0, 0, w, 4, "#841e24", 0);
-      white.forEach((p, j) => {
-        rect(j * k + 0.55, 4, k - 1.1, 124, "url(#elivory)");
-        keyLight(p, j * k + 0.55, 4, k - 1.1, 124);
-        if (k > 13 && (p % 12 === 0 || active.has(p)))
-          txt(
-            (j + 0.5) * k,
-            118,
-            active.get(p) ?? nameOf(p),
-            "#453a2c",
-            Math.min(11, k * 0.63),
-          );
-      });
-      for (let [p, j] of black) {
-        rect((j - 0.3) * k, 4, k * 0.6, 77, "url(#elebony)");
-        keyLight(p, (j - 0.3) * k, 4, k * 0.6, 77);
-      }
-      S.setAttribute("viewBox", "0 0 " + w + " 130");
-      S.innerHTML = str;
+    let lo = w < 700 ? 33 : 21,
+      hi = w < 700 ? 81 : 108,
+      white = [],
+      black = [];
+    for (let p = lo; p <= hi; p++)
+      if (semi.includes(p % 12)) white.push(p);
+      else black.push([p, white.length]);
+    let k = w / white.length;
+    function keyLight(p, x, y, width, height) {
+      const light = lights.get(p);
+      if (!light) return;
+      rect(
+        x,
+        y,
+        width,
+        height,
+        light.c +
+          Math.round(light.strength * 255)
+            .toString(16)
+            .padStart(2, "0"),
+      );
     }
-    out.value =
-      (reading ? "" : song.chapters[section()][1] + "   ·   ") +
-      ([...active.values()].join(" + ") || "—");
+    rect(0, 0, w, 4, "#841e24", 0);
+    white.forEach((p, j) => {
+      rect(j * k + 0.55, 4, k - 1.1, 124, "url(#elivory)");
+      keyLight(p, j * k + 0.55, 4, k - 1.1, 124);
+      if (k > 13 && (p % 12 === 0 || active.has(p)))
+        txt(
+          (j + 0.5) * k,
+          118,
+          active.get(p) ?? nameOf(p),
+          "#453a2c",
+          Math.min(11, k * 0.63),
+        );
+    });
+    for (let [p, j] of black) {
+      rect((j - 0.3) * k, 4, k * 0.6, 77, "url(#elebony)");
+      keyLight(p, (j - 0.3) * k, 4, k * 0.6, 77);
+    }
+    S.setAttribute("viewBox", "0 0 " + w + " 130");
+    S.innerHTML = str;
   }
 
   let frameIndex = -1;

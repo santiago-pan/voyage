@@ -21,16 +21,17 @@ try {
   await page.screenshot({ path: "/tmp/originals-home.png" });
   for (const [id, t] of [
     ["perihelion", 145],
-    ["the-light-you-left-on", 166],
+    ["the-light-you-left-on", 127],
   ]) {
     await page.locator('a.card[href*="' + id + '"]').click();
     await page.waitForFunction(
       () =>
         document.querySelector("audio")?.currentTime > 0.18 &&
-        document.querySelector("output")?.value,
+        document.querySelector("canvas")?.width > 300,
     );
     await page.locator("audio").evaluate((m, t) => (m.currentTime = t), t);
     await page.waitForTimeout(720);
+    assert.equal(await page.locator(".stage output").count(), 0);
     await page.screenshot({ path: "/tmp/" + id + ".png" });
     await page.getByRole("button", { name: "Score", exact: true }).click();
     await page.locator(".keys rect").first().waitFor();

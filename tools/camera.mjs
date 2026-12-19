@@ -17,7 +17,7 @@ try {
   await page.waitForFunction(
     () =>
       document.querySelector("audio")?.currentTime > 0 &&
-      document.querySelector("output")?.value,
+      document.querySelector("canvas")?.width > 300,
   );
   await button("Pause").click();
   await page.locator("audio").evaluate((m) => {
@@ -27,6 +27,7 @@ try {
   for (const mode of ["Immerse", "Score"]) {
     await button(mode).click();
     await page.waitForTimeout(500);
+    assert.equal(await page.locator(".stage output").count(), 0);
     const canvas = page.locator("canvas");
     const before = await canvas.evaluate((c) => c.toDataURL());
     await page.mouse.move(70, 220);

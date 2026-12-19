@@ -626,7 +626,6 @@ function Player({
           <>
             <audio {...attrs} src={mediaBase + "/audio/" + item.id + ".m4a"} />
             <canvas />
-            <output />
           </>
         )}
         {message && <div role="status">{message}</div>}
