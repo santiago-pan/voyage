@@ -1,0 +1,223 @@
+[
+  {
+    "id": "gymnopedie-1",
+    "title": "Gymnop\u00e9die No. 1",
+    "scene": "Still Orbit",
+    "mood": "Wistful",
+    "composer": "Erik Satie",
+    "duration": 190.13,
+    "colors": [
+      "#ffcb94",
+      "#80d7ee",
+      "#928ce5"
+    ]
+  },
+  {
+    "id": "moonlight-sonata-1",
+    "title": "Moonlight Sonata, 1st movement",
+    "scene": "Eclipse",
+    "mood": "Sombre",
+    "composer": "Ludwig van Beethoven",
+    "duration": 310.43,
+    "colors": [
+      "#ceddff",
+      "#778ae4",
+      "#586cb8"
+    ]
+  },
+  {
+    "id": "clair-de-lune",
+    "title": "Clair de Lune",
+    "scene": "Silver Tides",
+    "mood": "Dreamlike",
+    "composer": "Claude Debussy",
+    "duration": 327.81,
+    "colors": [
+      "#fff1c9",
+      "#7cdbe9",
+      "#96a4ff"
+    ]
+  },
+  {
+    "id": "fur-elise",
+    "title": "F\u00fcr Elise",
+    "scene": "Twin Comets",
+    "mood": "Delicate",
+    "composer": "Ludwig van Beethoven",
+    "duration": 44.18,
+    "colors": [
+      "#ffc387",
+      "#f196cd",
+      "#ca72b1"
+    ]
+  },
+  {
+    "id": "nocturne-op9-2",
+    "title": "Nocturne in E-flat, Op. 9 No. 2",
+    "scene": "Velvet Night",
+    "mood": "Romantic",
+    "composer": "Fr\u00e9d\u00e9ric Chopin",
+    "duration": 249.557,
+    "colors": [
+      "#ffbcce",
+      "#c8a9ff",
+      "#b45ca7"
+    ]
+  },
+  {
+    "id": "consolation-3",
+    "title": "Consolation No. 3",
+    "scene": "Amber Veil",
+    "mood": "Tender",
+    "composer": "Franz Liszt",
+    "duration": 272.61,
+    "colors": [
+      "#ffda9d",
+      "#f5b5a2",
+      "#ef9365"
+    ]
+  },
+  {
+    "id": "prelude-e-minor",
+    "title": "Prelude in E minor, Op. 28 No. 4",
+    "scene": "Falling Ash",
+    "mood": "Mournful",
+    "composer": "Fr\u00e9d\u00e9ric Chopin",
+    "duration": 129.756,
+    "colors": [
+      "#ebd4c2",
+      "#91adc6",
+      "#68788c"
+    ]
+  },
+  {
+    "id": "raindrop-prelude",
+    "title": "Raindrop Prelude, Op. 28 No. 15",
+    "scene": "Glass Rain",
+    "mood": "Brooding",
+    "composer": "Fr\u00e9d\u00e9ric Chopin",
+    "duration": 313.36,
+    "colors": [
+      "#a9eeff",
+      "#77adc9",
+      "#5463b4"
+    ]
+  },
+  {
+    "id": "arabesque-1",
+    "title": "Premi\u00e8re Arabesque",
+    "scene": "Silk Currents",
+    "mood": "Fluid",
+    "composer": "Claude Debussy",
+    "duration": 235.955,
+    "colors": [
+      "#84f2ee",
+      "#efa6ff",
+      "#478eca"
+    ]
+  },
+  {
+    "id": "the-entertainer",
+    "title": "The Entertainer",
+    "scene": "Neon Arcade",
+    "mood": "Playful",
+    "composer": "Scott Joplin",
+    "duration": 259.747,
+    "colors": [
+      "#ffb25f",
+      "#48eedc",
+      "#f85784"
+    ]
+  },
+  {
+    "id": "bach-prelude",
+    "title": "Prelude in C major, BWV 846",
+    "scene": "Crystal Vault",
+    "mood": "Serene",
+    "composer": "Johann Sebastian Bach",
+    "duration": 116.252,
+    "colors": [
+      "#fff2b0",
+      "#9ae9ff",
+      "#67a7b5"
+    ]
+  },
+  {
+    "id": "greensleeves",
+    "title": "Greensleeves",
+    "scene": "Northern Lights",
+    "mood": "Nostalgic",
+    "composer": "Traditional",
+    "duration": 60.95,
+    "colors": [
+      "#d0f693",
+      "#63ebcb",
+      "#438e81"
+    ]
+  },
+  {
+    "id": "ode-to-joy",
+    "title": "Ode to Joy",
+    "scene": "Solar Ascent",
+    "mood": "Triumphant",
+    "composer": "Ludwig van Beethoven",
+    "duration": 79.85,
+    "colors": [
+      "#ffe682",
+      "#ff9963",
+      "#d96145"
+    ]
+  },
+  {
+    "id": "canon-in-d",
+    "title": "Canon in D",
+    "scene": "Infinite Helix",
+    "mood": "Hopeful",
+    "composer": "Johann Pachelbel",
+    "duration": 89.73,
+    "colors": [
+      "#ffc996",
+      "#a5baff",
+      "#957ef9"
+    ]
+  },
+  {
+    "id": "distance-between-stars",
+    "title": "The Distance Between Stars",
+    "scene": "Far Light",
+    "mood": "Solitude and wonder",
+    "composer": "Voyage Originals",
+    "duration": 300.5611,
+    "colors": [
+      "#ffd3a0",
+      "#78cfea",
+      "#9485e8"
+    ]
+  },
+  {
+    "id": "perihelion",
+    "title": "Perihelion",
+    "scene": "Perihelion",
+    "mood": "Warmth and wonder",
+    "composer": "Voyage Originals",
+    "duration": 289.72,
+    "colors": [
+      "#ffe0a6",
+      "#ff9f63",
+      "#78b4ff"
+    ]
+  },
+  {
+    "id": "the-light-you-left-on",
+    "title": "The Light You Left On",
+    "scene": "Lanterns",
+    "mood": "Longing and tenderness",
+    "composer": "Voyage Originals",
+    "duration": 266.8373,
+    "colors": [
+      "#ffcc83",
+      "#96cddd",
+      "#be849a"
+    ]
+  }
+]

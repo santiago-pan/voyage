@@ -1,0 +1,735 @@
+import { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import type React from "react";
+import {
+  Play,
+  Pause,
+  Search,
+  Heart,
+  X,
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Maximize,
+  Minimize,
+  Volume2,
+  VolumeX,
+  SkipBack,
+  SkipForward,
+  Infinity as Loop,
+  EyeOff,
+  Piano,
+  Orbit,
+} from "lucide-react";
+import "@fontsource-variable/dm-sans/index.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import catalog from "./catalog.json";
+import "./style.css";
+
+type Item = (typeof catalog)[number] & { film?: string };
+const mediaBase = (import.meta.env.VITE_MEDIA_BASE || "").replace(/\/$/, "");
+const originals = catalog.filter((s) => s.composer === "Voyage Originals");
+const original = originals[0];
+const journeys: Item[] = [
+  ...[1, 2, 0, 3, 4, 10, 7, 8, 5, 6, 13, 11, 12, 9].map((i) => catalog[i]),
+  ...originals,
+];
+const films: Item[] = [
+  { ...catalog[1], scene: "Planetary", film: "planet" },
+  { ...catalog[2], scene: "Deep Sky", film: "deep" },
+  { ...catalog[2], scene: "Milky Way", film: "milky" },
+];
+const featured = [original, journeys[0], journeys[1]];
+const key = (s: Item) => s.film || s.id;
+const image = (s: Item) =>
+  s.film ? "/art/" + s.film + ".jpg" : "/art/" + s.id + ".webp";
+const name = (s: Item) => s.title.split(",")[0];
+const fmt = (n: number) =>
+  Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0");
+const normalize = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+const tabs = [
+  "Discover",
+  "Originals",
+  "Cinema",
+  "Saved",
+  "All journeys",
+  "Search",
+];
+const pages = ["", "originals", "cinema", "saved", "journeys", "search"];
+const filmSlugs: Record<string, string> = {
+  planet: "moonlight-sonata-planetary",
+  deep: "clair-de-lune-deep-sky",
+  milky: "clair-de-lune-milky-way",
+};
+function pageURL(tab: number, query = "", index = 0) {
+  if (tab === 5) return "/?" + new URLSearchParams({ search: query });
+  if (tab) return "/?page=" + pages[tab];
+  return index ? "/?featured=" + featured[index].id : "/";
+}
+function mediaURL(item: Item, score = false) {
+  return item.film
+    ? "/?film=" + filmSlugs[item.film]
+    : "/?journey=" + item.id + (score ? "&mode=score" : "");
+}
+type PlayerHistory = { origin: string; queue: string[] };
+function readRoute() {
+  const params = new URLSearchParams(location.search);
+  const playing =
+    films.find((s) => filmSlugs[s.film!] === params.get("film")) ??
+    journeys.find((s) => s.id === params.get("journey")) ??
+    null;
+  // Keep the collection and queue local to this history entry. Shared links
+  // open directly without exposing a search term or the listener's favorites.
+  const entry: PlayerHistory | undefined = playing
+    ? history.state?.voyage
+    : undefined;
+  const browse = entry
+    ? new URL(entry.origin, location.origin).searchParams
+    : params;
+  const tab =
+    playing && !entry
+      ? playing.film
+        ? 2
+        : 4
+      : browse.has("search")
+        ? 5
+        : Math.max(0, pages.indexOf(browse.get("page") ?? ""));
+  const pool = playing?.film ? films : journeys;
+  const queue = entry?.queue
+    .map((id) => pool.find((s) => key(s) === id))
+    .filter((s): s is Item => !!s);
+  return {
+    tab,
+    index: Math.max(
+      0,
+      featured.findIndex((s) => s.id === browse.get("featured")),
+    ),
+    query: browse.get("search") ?? "",
+    playing,
+    score: !playing?.film && params.get("mode") === "score",
+    queue: playing && queue?.includes(playing) ? queue : pool,
+    entry,
+  };
+}
+function follow(action: () => void) {
+  return (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.button !== 0 || e.altKey || e.shiftKey || e.ctrlKey || e.metaKey)
+      return;
+    e.preventDefault();
+    action();
+  };
+}
+function loadSaved(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem("voyage:saved") || "[]");
+  } catch {
+    return [];
+  }
+}
+function App() {
+  useEffect(() => {
+    // Warm up the shared canvas textures outside the first playback gesture.
+    const id = setTimeout(() => {
+      if (!document.hidden) void import("./flight").catch(() => {});
+    }, 1300);
+    return () => clearTimeout(id);
+  }, []);
+  const [route, setRoute] = useState(readRoute);
+  const { tab, index, query, playing, queue, score, entry } = route;
+  const [saved, setSaved] = useState(loadSaved);
+  const feature = featured[index];
+  useEffect(() => {
+    const restore = () => setRoute(readRoute());
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+  function navigate(url: string, replace = false, origin?: PlayerHistory) {
+    const state = origin ? { voyage: origin } : null;
+    if (replace || location.pathname + location.search === url)
+      history.replaceState(state, "", url);
+    else history.pushState(state, "", url);
+    setRoute(readRoute());
+  }
+  function go(i: number) {
+    navigate(pageURL(i));
+    window.scrollTo(0, 0);
+  }
+  const link = (i: number) => ({
+    href: pageURL(i),
+    onClick: follow(() => go(i)),
+  });
+  const start = (item: Item, list: Item[]) => ({
+    href: mediaURL(item),
+    onClick: follow(() =>
+      navigate(mediaURL(item), false, {
+        origin: pageURL(tab, query, index),
+        queue: list.map(key),
+      }),
+    ),
+  });
+  function closePlayer() {
+    if (entry) history.back();
+    else navigate(pageURL(tab), true);
+  }
+  useEffect(() => {
+    if (!playing) return;
+    document.body.style.overflow = "hidden";
+    document.title = playing.title + " · Voyage";
+    return () => {
+      document.body.style.overflow = "";
+      document.title = "Voyage — Piano journeys";
+    };
+  }, [playing]);
+  useEffect(() => {
+    const handle = (e: KeyboardEvent) => {
+      if (!playing && e.key === "Escape") go(0);
+    };
+    window.addEventListener("keydown", handle);
+    return () => window.removeEventListener("keydown", handle);
+  }, [playing]);
+  function save(s: Item) {
+    const active = saved.includes(key(s));
+    return (
+      <button
+        className="save"
+        aria-pressed={active}
+        aria-label={(active ? "Unsave " : "Save ") + s.title}
+        onClick={() => {
+          const ids = active
+            ? saved.filter((i) => i !== key(s))
+            : [...saved, key(s)];
+          setSaved(ids);
+          try {
+            localStorage.setItem("voyage:saved", JSON.stringify(ids));
+          } catch {}
+        }}
+      >
+        <Heart size={20} fill={active ? "currentColor" : "none"} />
+      </button>
+    );
+  }
+  function shelf(label: string, list: Item[], row = false, more?: number) {
+    const slide = (dir: number, e: React.MouseEvent) => {
+      const box = e.currentTarget.closest("section")!.querySelector(".grid")!;
+      const end = box.scrollWidth - box.clientWidth;
+      box.scrollTo({
+        left:
+          dir < 0 && box.scrollLeft < 1
+            ? end
+            : dir > 0 && box.scrollLeft >= end - 1
+              ? 0
+              : box.scrollLeft + dir * (box.clientWidth + 20),
+        behavior: "smooth",
+      });
+    };
+    return (
+      <section className="shelf" key={label}>
+        <div className="heading">
+          <h2>{label}</h2>
+          {more !== undefined && (
+            <a className="all" {...link(more)}>
+              View all <ArrowRight size={16} />
+            </a>
+          )}
+          {row && (
+            <div className="arrows">
+              {[-1, 1].map((d) => (
+                <button
+                  key={d}
+                  aria-label={d < 0 ? "Previous journeys" : "More journeys"}
+                  onClick={(e) => slide(d, e)}
+                >
+                  {d < 0 ? <ChevronLeft /> : <ChevronRight />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div
+          className={
+            "grid" + (row ? " row" : "") + (list[0]?.film ? " films" : "")
+          }
+        >
+          {list.map((s) => (
+            <article key={key(s)}>
+              <a className="card" {...start(s, list)}>
+                <div className="cover">
+                  <img loading="lazy" src={image(s)} alt="" />
+                  <span className="duration">
+                    {fmt(Math.round(s.duration))}
+                  </span>
+                  <span className="hoverplay">
+                    <Play fill="currentColor" />
+                  </span>
+                </div>
+                <strong>{s.film ? s.scene : s.title}</strong>
+                <span>
+                  {s.film ? name(s) + " · " : ""}
+                  {s.composer}
+                  {tab === 1 ? " · No. " + (originals.indexOf(s) + 1) : ""}
+                </span>
+              </a>
+              {save(s)}
+            </article>
+          ))}
+        </div>
+      </section>
+    );
+  }
+  const all = [...journeys, ...films];
+  const results =
+    tab === 1
+      ? originals
+      : tab === 2
+        ? films
+        : tab === 3
+          ? all.filter((x) => saved.includes(key(x)))
+          : tab === 4
+            ? journeys
+            : all.filter((s) =>
+                normalize(
+                  [s.title, s.composer, s.mood, s.scene].join(" "),
+                ).includes(normalize(query.trim())),
+              );
+  return (
+    <>
+      <div inert={!!playing}>
+        <header className="top">
+          <a className="brand" {...link(0)}>
+            <img src="/mark.svg" alt="" />
+            VOYAGE
+          </a>
+          <nav>
+            {tabs.slice(0, 3).map((t, i) => (
+              <a
+                key={t}
+                aria-current={tab === i ? "page" : undefined}
+                {...link(i)}
+              >
+                {t}
+              </a>
+            ))}
+          </nav>
+          <div className="tools">
+            <a aria-label="Search" {...link(5)}>
+              <Search size={21} />
+            </a>
+            <a
+              aria-current={tab === 3 ? "page" : undefined}
+              aria-label="Saved"
+              {...link(3)}
+            >
+              <Heart size={20} />
+              <span>Saved</span>
+            </a>
+          </div>
+        </header>
+        {tab === 0 ? (
+          <>
+            <div className="hero">
+              <div
+                key={index}
+                className={"heroArt slide" + index}
+                style={{
+                  backgroundImage:
+                    "url(" + (index ? image(feature) : "/art/hero.webp") + ")",
+                }}
+              />
+              <div className="heroText" key={feature.id}>
+                <div className="tag">
+                  <span>✦</span>
+                  {index ? "Featured classic" : "Voyage original"}
+                </div>
+                <h1>
+                  {["The Distance", "Moonlight", "Clair de"][index]}
+                  <br />
+                  <em>{["Between Stars", "Sonata", "Lune"][index]}</em>
+                </h1>
+                <div className="details">
+                  {index ? feature.composer : "Solo piano"}
+                  <i />
+                  {["D minor", "1st movement", "D-flat major"][index]}
+                  <i />
+                  {fmt(Math.round(feature.duration))}
+                </div>
+                <div className="actions">
+                  <a className="primary" {...start(feature, journeys)}>
+                    <Play size={17} fill="currentColor" />
+                    Play journey
+                  </a>
+                  {save(feature)}
+                </div>
+              </div>
+              <div className="dots">
+                {featured.map((s, i) => (
+                  <button
+                    key={s.id}
+                    aria-current={i === index}
+                    aria-label={"Feature " + s.title}
+                    onClick={() => navigate(pageURL(0, "", i), true)}
+                  />
+                ))}
+              </div>
+            </div>
+            {shelf("Explore journeys", journeys, true, 4)}
+            {shelf("Ambient cinema", films, false, 2)}
+          </>
+        ) : (
+          <div className="browse" key={tab}>
+            <a className="back" aria-label="Back to Discover" {...link(0)}>
+              <ArrowLeft size={17} />
+              Discover
+            </a>
+            <h1>{tabs[tab]}</h1>
+            {tab === 5 && (
+              <label className="search">
+                <Search />
+                <input
+                  autoFocus
+                  type="search"
+                  placeholder="Search music, composers or moods"
+                  value={query}
+                  onChange={(e) => navigate(pageURL(5, e.target.value), true)}
+                />
+              </label>
+            )}
+            {tab === 2 && <p>Full-length piano films · 1080p</p>}
+            {tab === 1 && <p>Original piano music composed for Voyage.</p>}
+            {results.length ? (
+              shelf("", results)
+            ) : (
+              <p>
+                {tab === 3
+                  ? "Tap the heart on a journey or film to save it on this device."
+                  : "No matches. Try another title or composer."}
+              </p>
+            )}
+          </div>
+        )}
+        <footer>
+          <span>Voyage</span>
+          <a href="/credits.html" target="_blank" rel="noreferrer">
+            Music credits
+          </a>
+        </footer>
+      </div>
+      {playing && (
+        <Player
+          item={playing}
+          queue={queue}
+          score={score}
+          setScore={(value) => navigate(mediaURL(playing, value), true, entry)}
+          change={(item) => navigate(mediaURL(item, score), true, entry)}
+          close={closePlayer}
+        />
+      )}
+    </>
+  );
+}
+function Player({
+  item,
+  queue,
+  score,
+  setScore,
+  change,
+  close,
+}: {
+  item: Item;
+  queue: Item[];
+  score: boolean;
+  setScore: (v: boolean) => void;
+  change: (s: Item) => void;
+  close: () => void;
+}) {
+  const root = useRef<HTMLDivElement>(null),
+    media = useRef<HTMLMediaElement | null>(null);
+  const engine = useRef<ReturnType<typeof import("./flight").flight> | null>(
+    null,
+  );
+  const [time, setTime] = useState(0),
+    [paused, setPaused] = useState(true),
+    [volume, setVolume] = useState(0.8),
+    [speed, setSpeed] = useState(1),
+    [continuous, setContinuous] = useState(true),
+    [focus, setFocus] = useState(false),
+    [full, setFull] = useState(false),
+    [message, setMessage] = useState("");
+  const list = queue.filter((s) => !!s.film === !!item.film);
+  function step(d: number) {
+    const n = list.findIndex((s) => key(s) === key(item));
+    if (list.length === 1) {
+      media.current!.currentTime = 0;
+      resume();
+    } else change(list[(n + d + list.length) % list.length]);
+  }
+  function resume() {
+    media.current!.play().catch((e) => {
+      if (e.name !== "AbortError")
+        setMessage(
+          e.name === "NotAllowedError"
+            ? "Press play to begin."
+            : "Playback unavailable. Check your connection.",
+        );
+    });
+  }
+  function toggle() {
+    const m = media.current!;
+    if (m.paused) resume();
+    else m.pause();
+  }
+  function seek(t: number) {
+    const m = media.current!;
+    m.currentTime = Math.max(0, Math.min(item.duration, t));
+    setTime(m.currentTime);
+  }
+  async function fullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (root.current?.requestFullscreen)
+        await root.current.requestFullscreen();
+      else setFocus(true);
+    } catch {
+      setFocus(true);
+    }
+  }
+  useEffect(() => {
+    let disposed = false;
+    const m = media.current!;
+    setMessage("");
+    setTime(0);
+    setPaused(true);
+    m.muted = volume === 0;
+    m.volume = volume;
+    m.defaultPlaybackRate = speed;
+    m.playbackRate = speed;
+    resume();
+    if (!item.film)
+      Promise.all([import("./flight"), import(`./tracks/${item.id}.json`)])
+        .then(([{ flight }, timeline]) => {
+          if (!disposed)
+            engine.current = flight(root.current, m, timeline.default);
+        })
+        .catch(() => setMessage("Scene unavailable. Reload to try again."));
+    return () => {
+      disposed = true;
+      engine.current?.dispose();
+      engine.current = null;
+    };
+  }, [item]);
+  useEffect(() => {
+    engine.current?.mode();
+  }, [score, focus]);
+  useEffect(() => {
+    const fs = () => setFull(!!document.fullscreenElement);
+    function press(e: KeyboardEvent) {
+      if (
+        e.target instanceof HTMLSelectElement ||
+        e.metaKey ||
+        e.altKey ||
+        e.ctrlKey
+      )
+        return;
+      if (e.key === "Escape") {
+        focus ? setFocus(false) : close();
+      }
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!e.repeat) toggle();
+      }
+      if (e.key === "f") fullscreen();
+      if (e.key === "h") setFocus(!focus);
+      if (e.key === "s" && !item.film) setScore(!score);
+      if (!(e.target instanceof HTMLInputElement)) {
+        if (e.key === "ArrowRight") seek(media.current!.currentTime + 5);
+        if (e.key === "ArrowLeft") seek(media.current!.currentTime - 5);
+      }
+    }
+    document.addEventListener("fullscreenchange", fs);
+    window.addEventListener("keydown", press);
+    return () => {
+      document.removeEventListener("fullscreenchange", fs);
+      window.removeEventListener("keydown", press);
+    };
+  });
+  const attrs = {
+    ref: (node: HTMLMediaElement | null) => {
+      media.current = node;
+    },
+    autoPlay: true,
+    playsInline: true,
+    onPause: () => setPaused(true),
+    onPlaying: () => {
+      setMessage("");
+      setPaused(false);
+    },
+    onError: () => setMessage("This recording could not be loaded."),
+    onTimeUpdate: () => setTime(media.current?.currentTime || 0),
+    onEnded: () => {
+      if (continuous) step(1);
+    },
+  };
+  return (
+    <div
+      ref={root}
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.title}
+      className={"player" + (score ? " reading" : "") + (focus ? " focus" : "")}
+    >
+      <div className="bar">
+        <button autoFocus aria-label="Close player" onClick={close}>
+          <X />
+        </button>
+        <div className="now">
+          <b>{item.title}</b>
+          <span>
+            {item.composer} · {item.scene}
+          </span>
+        </div>
+        {!item.film && (
+          <div className="modes">
+            <button aria-pressed={!score} onClick={() => setScore(false)}>
+              <Orbit />
+              Immerse
+            </button>
+            <button aria-pressed={score} onClick={() => setScore(true)}>
+              <Piano />
+              Score
+            </button>
+          </div>
+        )}
+        <button
+          title="Hide controls (H)"
+          aria-label="Hide controls"
+          onClick={() => setFocus(true)}
+        >
+          <EyeOff />
+        </button>
+      </div>
+      <div
+        className="stage"
+        onClick={() => (focus ? setFocus(false) : toggle())}
+      >
+        {item.film ? (
+          <video
+            {...attrs}
+            src={mediaBase + "/films/" + item.film + ".mp4"}
+            poster={image(item)}
+          />
+        ) : (
+          <>
+            <audio {...attrs} src={mediaBase + "/audio/" + item.id + ".m4a"} />
+            <canvas />
+            <output />
+          </>
+        )}
+        {message && <div role="status">{message}</div>}
+        {focus && <span className="restore">Tap to show controls</span>}
+      </div>
+      {!item.film && (
+        <svg
+          className="keys"
+          preserveAspectRatio="none"
+          aria-label="Piano keyboard"
+          role="img"
+        />
+      )}
+      <div className="transport">
+        <div className="track">
+          <time>{fmt(time)}</time>
+          <input
+            type="range"
+            min="0"
+            max={item.duration}
+            step=".01"
+            value={time}
+            aria-label="Seek"
+            onChange={(e) => seek(+e.target.value)}
+          />
+          <time>{fmt(Math.round(item.duration))}</time>
+        </div>
+        <div className="rowControls">
+          <div className="sound">
+            <button
+              aria-label={volume ? "Mute" : "Unmute"}
+              onClick={() => {
+                const m = media.current!;
+                m.muted = !!volume;
+                m.volume = volume ? 0 : 0.8;
+                setVolume(volume ? 0 : 0.8);
+              }}
+            >
+              {volume ? <Volume2 /> : <VolumeX />}
+            </button>
+            <input
+              type="range"
+              aria-label="Volume"
+              value={volume}
+              min="0"
+              max="1"
+              step=".01"
+              onChange={(e) => {
+                setVolume(+e.target.value);
+                media.current!.muted = false;
+                media.current!.volume = +e.target.value;
+              }}
+            />
+          </div>
+          <div className="playgroup">
+            <button aria-label="Previous" onClick={() => step(-1)}>
+              <SkipBack />
+            </button>
+            <button
+              className="play"
+              aria-label={paused ? "Play" : "Pause"}
+              onClick={toggle}
+            >
+              {paused ? (
+                <Play fill="currentColor" />
+              ) : (
+                <Pause fill="currentColor" />
+              )}
+            </button>
+            <button aria-label="Next" onClick={() => step(1)}>
+              <SkipForward />
+            </button>
+          </div>
+          <div className="options">
+            <button
+              aria-label="Continuous playback"
+              title="Continuous playback"
+              aria-pressed={continuous}
+              onClick={() => setContinuous(!continuous)}
+            >
+              <Loop />
+            </button>
+            <select
+              aria-label="Playback speed"
+              value={speed}
+              onChange={(e) => {
+                media.current!.playbackRate = +e.target.value;
+                setSpeed(+e.target.value);
+              }}
+            >
+              {[0.5, 0.75, 1, 1.25].map((x) => (
+                <option key={x} value={x}>
+                  {x}×
+                </option>
+              ))}
+            </select>
+            <button aria-label="Fullscreen" onClick={fullscreen}>
+              {full ? <Minimize /> : <Maximize />}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

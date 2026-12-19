@@ -1,0 +1,48 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({
+  channel: "chrome",
+  args: ["--mute-audio"],
+});
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1250, height: 800 },
+  });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.setDefaultTimeout(18000);
+  const url = process.env.VOYAGE_URL || "http://127.0.0.1:5187/";
+  await page.goto(url + "?page=originals");
+  await page.locator(".card").first().waitFor();
+  assert.equal(await page.locator(".card").count(), 3);
+  await page.waitForFunction(() =>
+    [...document.images].every((i) => i.naturalWidth),
+  );
+  await page.screenshot({ path: "/tmp/originals-home.png" });
+  for (const [id, t] of [
+    ["perihelion", 145],
+    ["the-light-you-left-on", 166],
+  ]) {
+    await page.locator('a.card[href*="' + id + '"]').click();
+    await page.waitForFunction(
+      () =>
+        document.querySelector("audio")?.currentTime > 0.18 &&
+        document.querySelector("output")?.value,
+    );
+    await page.locator("audio").evaluate((m, t) => (m.currentTime = t), t);
+    await page.waitForTimeout(720);
+    await page.screenshot({ path: "/tmp/" + id + ".png" });
+    await page.getByRole("button", { name: "Score", exact: true }).click();
+    await page.locator(".keys rect").first().waitFor();
+    assert.ok((await page.locator(".keys rect").count()) > 80);
+    console.log(
+      page.url(),
+      await page.locator("audio").evaluate((m) => [m.currentTime, m.duration]),
+    );
+    await page.getByRole("button", { name: "Close player" }).click();
+    await page.waitForURL(/page=originals/);
+  }
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+}

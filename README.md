@@ -1,0 +1,72 @@
+<div align="center">
+  <a href="https://voyage.pancarneiro.com/"><img src="public/mark.svg" width="56" alt="Voyage"></a>
+  <h1>Voyage</h1>
+  <p><em>Follow the music through the stars.</em></p>
+  <p>
+    <a href="https://voyage.pancarneiro.com/"><strong>Open Voyage</strong></a>
+    &nbsp; · &nbsp;
+    <a href="https://voyage.pancarneiro.com/?page=originals">Originals</a>
+    &nbsp; · &nbsp;
+    <a href="https://voyage.pancarneiro.com/?page=journeys">All 17 journeys</a>
+    &nbsp; · &nbsp;
+    <a href="https://voyage.pancarneiro.com/?page=cinema">Cinema</a>
+  </p>
+</div>
+
+[![The Light You Left On in Score mode, with amber and blue notes tracing the two piano parts above a synchronized keyboard](docs/score.jpg)](https://voyage.pancarneiro.com/?journey=the-light-you-left-on&mode=score)
+
+In **Voyage**, every star on the trail is a piano note. Watch it brighten as the hammer strikes, hold its light while the string sings, and fade as the sound dies away. Select a star to hear that moment again.
+
+## Three ways to listen
+
+- **Immerse** · [Drift through Debussy’s *Clair de Lune*](https://voyage.pancarneiro.com/?journey=clair-de-lune). The camera follows the music. Press **H** to let the controls disappear.
+- **Score** · [Follow the opening of Beethoven’s *Moonlight Sonata*](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1&mode=score). Watch the triplets on the keyboard while the low notes stay lit beneath them.
+- **Cinema** · [Watch *Clair de Lune* under the Milky Way](https://voyage.pancarneiro.com/?film=clair-de-lune-milky-way). Three full-length 1080p films are ready for a big screen. Turn on continuous playback to let one flow into the next.
+
+## Voyage Originals
+
+| [![A pale spiral galaxy](public/art/distance-between-stars.webp)](https://voyage.pancarneiro.com/?journey=distance-between-stars) | [![A comet passing close to a sun](public/art/perihelion.webp)](https://voyage.pancarneiro.com/?journey=perihelion) | [![A warm light shining across a mountain lake](public/art/the-light-you-left-on.webp)](https://voyage.pancarneiro.com/?journey=the-light-you-left-on) |
+|:---:|:---:|:---:|
+| [**The Distance Between Stars**](https://voyage.pancarneiro.com/?journey=distance-between-stars) | [**Perihelion**](https://voyage.pancarneiro.com/?journey=perihelion) | [**The Light You Left On**](https://voyage.pancarneiro.com/?journey=the-light-you-left-on) |
+| *D minor · 5:01* | *E-flat Lydian · 4:50* | *A-flat major · 4:27* |
+| A three-note call returns as a galaxy comes into view. | A comet gathers speed as it approaches the sun. | A lullaby falls quiet, then finds its way home. |
+
+Copy the address bar to share a piece, a film, or even [a search for Chopin](https://voyage.pancarneiro.com/?search=Chopin). The link remembers the listening mode and starts at the beginning. Saved favorites stay in your browser.
+
+<details>
+<summary><strong>Keyboard controls</strong></summary>
+
+| Key | Action |
+| --- | --- |
+| <kbd>Space</kbd> | Play or pause |
+| <kbd>←</kbd> / <kbd>→</kbd> | Move five seconds back or forward |
+| <kbd>S</kbd> | Switch between Score and Immerse |
+| <kbd>F</kbd> | Toggle fullscreen |
+| <kbd>H</kbd> | Hide or show controls |
+| <kbd>Esc</kbd> | Restore controls or close the player |
+
+</details>
+
+## Run locally
+
+Install **Node.js 22.12+**, npm and [Git LFS](https://git-lfs.com/). The recordings and films add about 800 MB to the initial download.
+
+```sh
+git lfs install
+git clone https://github.com/santiago-pan/voyage.git
+cd voyage
+npm ci
+npm run dev
+```
+
+Open [localhost:5187](http://127.0.0.1:5187/). If you cloned before installing Git LFS, run `git lfs pull` in the project folder.
+
+The React and TypeScript player uses the media clock to synchronize Canvas animation and the SVG keyboard. Vite loads each piece’s note timeline on demand. The production build is a static site and runs independently of the Mac app.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Type-check and build the site into `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm test` | Test playback and navigation in Chrome with the dev server running |
+
+[Media, deployment and deep links](docs/maintenance.md) · [Music credits and licenses](public/CREDITS.md)

@@ -1,0 +1,73 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({
+  channel: "chrome",
+  args: ["--mute-audio"],
+});
+try {
+  const page = await browser.newPage();
+  const base = process.env.VOYAGE_URL || "http://127.0.0.1:5187/";
+  const errors = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+  page.setDefaultTimeout(12000);
+  const button = (name) => page.getByRole("button", { name, exact: true });
+  const link = (name) => page.getByRole("link", { name, exact: true });
+  const path = () => new URL(page.url()).search;
+  const dialog = page.getByRole("dialog");
+  await page.goto(base + "?page=journeys");
+  await page.locator(".card").first().waitFor();
+  const hrefs = async () =>
+    page.locator(".card").evaluateAll((cards) => cards.map((c) => c.href));
+  const songs = await hrefs();
+  assert.equal(new Set(songs).size, 17);
+  await page.locator(".card").first().click();
+  await button("Score").click();
+  assert.equal(path(), "?journey=moonlight-sonata-1&mode=score");
+  await page.waitForURL(/mode=score/);
+  const score = page.url();
+  await button("Next").click();
+  await page.waitForURL(/journey=clair-de-lune&mode=score/);
+  await page.goBack();
+  await dialog.waitFor({ state: "hidden" });
+  assert.equal(path(), "?page=journeys");
+  await page.goForward();
+  await page.locator(".keys rect").first().waitFor();
+  await button("Close player").click();
+  await page.waitForURL(/page=journeys/);
+  await link("Search").click();
+  await page.locator("input").fill("Frédéric Chopin");
+  await page.waitForURL(
+    (url) => url.searchParams.get("search") === "Frédéric Chopin",
+  );
+  const search = page.url();
+  await page.reload();
+  await page.locator(".card").first().waitFor();
+  assert.equal(await page.locator(".card").count(), 3);
+  await page.locator(".card").first().click();
+  await button("Close player").click();
+  await page.waitForURL(search);
+  await link("Cinema").click();
+  await page.waitForURL(/page=cinema/);
+  const movies = await hrefs();
+  assert.equal(new Set(movies).size, 3);
+  for (const target of [...movies, score]) {
+    await page.goto(target);
+    await dialog.waitFor();
+    await page.reload();
+    await dialog.waitFor();
+    if (target === score) await page.locator(".keys rect").first().waitFor();
+    else await page.locator("video").waitFor();
+    assert.equal(page.url(), target);
+    await button("Close player").click();
+    await dialog.waitFor({ state: "hidden" });
+    assert.equal(path(), target === score ? "?page=journeys" : "?page=cinema");
+  }
+  await page.goto(base + "?journey=missing");
+  await link("Play journey").waitFor();
+  assert.deepEqual(errors, []);
+  console.log(
+    "Verified library URLs, Score, films, search, refresh, history and invalid links.",
+  );
+} finally {
+  await browser.close();
+}

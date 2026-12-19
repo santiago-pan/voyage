@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+__pycache__/
+.env.local
+.deploy.env
+.env
+.env.*
+!.env.example
+*.pem

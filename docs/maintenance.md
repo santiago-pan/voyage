@@ -1,0 +1,39 @@
+# Maintaining Voyage
+
+## Media and deployment
+
+Run `git lfs pull` before building on a machine that skipped the initial media download. Check `git lfs fsck` before publishing.
+
+The default build copies everything into `dist/`. Serve this directory at the root of a static HTTPS site with byte-range requests enabled for seeking. The films are large. To serve media separately, copy `public/audio` and `public/films` to an object store or CDN under the same directory names. Set `VITE_MEDIA_BASE=https://your-media-host.example` in `.env.local` before building. With that configuration, omit `dist/audio` and `dist/films` from the web host upload. Set the media MIME types to audio/mp4 and video/mp4. These are progressive MP4 files, with no adaptive bitrate service or server required. Keep the credits pages available with the release.
+
+## Maintenance
+
+- `src/catalog.json` holds the browsing metadata. Each score has a matching file under `src/tracks`, loaded on demand, and a recording in `public/audio`. Keep routeIndex stable to preserve the camera path.
+- `src/flight.js` handles Canvas projection, synchronization, glow, camera and the SVG keyboard. The media element owns the clock.
+- `src/main.tsx` contains browsing, player controls and the list of films. Artwork is bundled in `public/art`. The optional artwork toolchain in `tools/art.py` and `tools/originals.py` uses NumPy and Pillow to rebuild the celestial cover art. It is not required for playback.
+- With the local site running and Google Chrome installed, run `npm test` in a second terminal. The muted Playwright checks use the local server and cover all recordings and films, seeking, track changes, search and favorites.
+
+## Deploying to AWS
+
+https://voyage.pancarneiro.com uses Route 53 aliases for IPv4 and IPv6, a CloudFront distribution and a private S3 bucket in Frankfurt. CloudFront signs reads with its own origin access control. The bucket policy grants that distribution read access. The certificate is the existing wildcard certificate in us-east-1.
+
+Run `./deploy.sh` from the project root with the AWS CLI signed in. The script builds, uploads changed static resources and media before the entry page, then requests a cache invalidation. It leaves previous hashed bundles available. The ignored `.deploy.env` contains resource identifiers only. To recreate it, use:
+
+```sh
+BUCKET=your-private-bucket
+REGION=eu-central-1
+DIST_ID=your-distribution-id
+```
+
+With Google Chrome installed, `VOYAGE_URL=https://voyage.pancarneiro.com/ node tools/camera.mjs` checks Moonlight Sonata at 0:29, verifies that pointer movement leaves the paused scene unchanged in both interactive views, and starts the first film.
+
+## Deep links
+
+Use the address bar to share the current view, or copy a card link from its context menu. All routes use the site root with a query string, so direct loads use the same static HTML entry point on S3 and CloudFront.
+
+- `/?journey=moonlight-sonata-1` opens Immerse. Append `&mode=score` for the keyboard.
+- `/?film=moonlight-sonata-planetary`, `/?film=clair-de-lune-deep-sky` and `/?film=clair-de-lune-milky-way` open the films.
+- `/?page=originals`, `/?page=journeys`, `/?page=cinema` and `/?page=saved` open the collections. Saved always shows the receiving browser's own list.
+- `/?search=Chopin` restores a search. `/?featured=clair-de-lune` selects a featured slide.
+
+Links open at the beginning. The browser may require a Play gesture. Within a player, mode changes and track changes replace the current URL so Back returns to the previous collection. The queue stays local to the history entry. Run `node tools/links.mjs` to test locally, or set VOYAGE_URL to a deployed site root including its trailing slash.
