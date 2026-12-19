@@ -23,6 +23,10 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 - **Score** · [Follow the opening of Beethoven’s *Moonlight Sonata*](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1&mode=score). Watch the triplets on the keyboard while the low notes stay lit beneath them.
 - **Cinema** · [Watch *Clair de Lune* under the Milky Way](https://voyage.pancarneiro.com/?film=clair-de-lune-milky-way). Three full-length 1080p films are ready for a big screen. Turn on continuous playback to let one flow into the next.
 
+## Choose your piano
+
+In any interactive journey, switch between **Classic**, **Concert** and **Intimate** while the music plays. Try the opening of [Moonlight Sonata](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1) to hear how the strings decay. Your choice follows you from piece to piece on this device. Cinema films keep their original soundtracks.
+
 ## Voyage Originals
 
 | [![A pale spiral galaxy](public/art/distance-between-stars.webp)](https://voyage.pancarneiro.com/?journey=distance-between-stars) | [![A comet passing close to a sun](public/art/perihelion.webp)](https://voyage.pancarneiro.com/?journey=perihelion) | [![A warm light shining across a mountain lake](public/art/the-light-you-left-on.webp)](https://voyage.pancarneiro.com/?journey=the-light-you-left-on) |
@@ -40,6 +44,7 @@ Copy the address bar to share a piece, a film, or even [a search for Chopin](htt
 | --- | --- |
 | <kbd>Space</kbd> | Play or pause |
 | <kbd>←</kbd> / <kbd>→</kbd> | Move five seconds back or forward |
+| <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> | Classic / Concert / Intimate |
 | <kbd>S</kbd> | Switch between Score and Immerse |
 | <kbd>F</kbd> | Toggle fullscreen |
 | <kbd>H</kbd> | Hide or show controls |
@@ -49,7 +54,7 @@ Copy the address bar to share a piece, a film, or even [a search for Chopin](htt
 
 ## Run locally
 
-Install **Node.js 22.12+**, npm and [Git LFS](https://git-lfs.com/). The recordings and films add about 800 MB to the initial download.
+Install **Node.js 22.12+**, npm and [Git LFS](https://git-lfs.com/). The recordings and films add about 1.2 GB to the initial download.
 
 ```sh
 git lfs install
@@ -67,6 +72,7 @@ The React and TypeScript player uses the media clock to synchronize Canvas anima
 | --- | --- |
 | `npm run build` | Type-check and build the site into `dist/` |
 | `npm run preview` | Preview the production build |
+| `npm run test:piano` | Check all three piano sounds across every journey in Chrome with the dev server running |
 | `npm test` | Test playback and navigation in Chrome with the dev server running |
 
 [Media, deployment and deep links](docs/maintenance.md) · [Music credits and licenses](public/CREDITS.md)

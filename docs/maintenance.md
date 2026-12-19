@@ -4,7 +4,13 @@
 
 Run `git lfs pull` before building on a machine that skipped the initial media download. Check `git lfs fsck` before publishing.
 
-The default build copies everything into `dist/`. Serve this directory at the root of a static HTTPS site with byte-range requests enabled for seeking. The films are large. To serve media separately, copy `public/audio` and `public/films` to an object store or CDN under the same directory names. Set `VITE_MEDIA_BASE=https://your-media-host.example` in `.env.local` before building. With that configuration, omit `dist/audio` and `dist/films` from the web host upload. Set the media MIME types to audio/mp4 and video/mp4. These are progressive MP4 files, with no adaptive bitrate service or server required. Keep the credits pages available with the release.
+The default build copies everything into `dist/`. Serve this directory at the root of a static HTTPS site with byte-range requests enabled for seeking. The films are large. To serve media separately, copy `public/audio`, `public/piano` and `public/films` to an object store or CDN under the same directory names. Set `VITE_MEDIA_BASE=https://your-media-host.example` in `.env.local` before building. With that configuration, omit `dist/audio`, `dist/piano` and `dist/films` from the web host upload. Serve stereo recordings as `audio/mp4`, piano mixes as `audio/flac` and films as `video/mp4`. Enable CORS for the site origin on a separate piano media host so Web Audio can read the channels. Keep the credits pages available with the release.
+
+## Piano sounds
+
+Each file in `public/piano` is a six-channel FLAC with three synchronized stereo pairs in Classic, Concert, Intimate order. Preserve the channel order, 48 kHz sample rate and embedded seek table when replacing files. Keep the matching stereo AAC file in `public/audio` for fallback. The player uses one playback clock and crossfades the stereo pairs through Web Audio.
+
+Run `npm run test:piano` against the local dev server or set `VOYAGE_URL` to the deployed site root with a trailing slash. The test visits every interactive piece and checks that switching sounds keeps playback running.
 
 ## Maintenance
 

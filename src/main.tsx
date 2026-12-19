@@ -25,6 +25,7 @@ import {
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import { pianoMixer, preferredSound, pianoSource, sounds } from "./pianoSound";
 import catalog from "./catalog.json";
 import "./style.css";
 
@@ -460,6 +461,25 @@ function Player({
     [focus, setFocus] = useState(false),
     [full, setFull] = useState(false),
     [message, setMessage] = useState("");
+  const [unavailable, setUnavailable] = useState<Set<string>>(() => new Set());
+  const mixUrl =
+    !item.film && !unavailable.has(item.id)
+      ? pianoSource(item.id, mediaBase)
+      : undefined;
+  const context = useRef<AudioContext | null>(null);
+  const mixer = useRef<ReturnType<typeof pianoMixer> | null>(null);
+  const [sound, setSound] = useState(preferredSound);
+  const [duration, setDuration] = useState(item.duration);
+  function chooseSound(i: number) {
+    mixer.current?.select(i);
+    setSound(i);
+  }
+  useEffect(
+    () => () => {
+      void context.current?.close();
+    },
+    [],
+  );
   const list = queue.filter((s) => !!s.film === !!item.film);
   function step(d: number) {
     const n = list.findIndex((s) => key(s) === key(item));
@@ -469,7 +489,19 @@ function Player({
     } else change(list[(n + d + list.length) % list.length]);
   }
   function resume() {
-    media.current!.play().catch((e) => {
+    const m = media.current!;
+    const ctx = mixUrl ? context.current : null;
+    if (
+      ctx &&
+      ctx.state !== "running" &&
+      navigator.userActivation?.hasBeenActive === false
+    ) {
+      setMessage("Press play to begin.");
+      return;
+    }
+    const unlock = ctx && ctx.state !== "running" ? ctx.resume() : undefined;
+    Promise.all([unlock, m.play()]).catch((e) => {
+      if (m !== media.current) return;
       if (e.name !== "AbortError")
         setMessage(
           e.name === "NotAllowedError"
@@ -485,7 +517,7 @@ function Player({
   }
   function seek(t: number) {
     const m = media.current!;
-    m.currentTime = Math.max(0, Math.min(item.duration, t));
+    m.currentTime = Math.max(0, Math.min(duration, t));
     setTime(m.currentTime);
   }
   async function fullscreen() {
@@ -503,6 +535,11 @@ function Player({
     const m = media.current!;
     setMessage("");
     setTime(0);
+    setDuration(item.duration);
+    if (mixUrl) {
+      context.current ??= new AudioContext();
+      mixer.current = pianoMixer(context.current, m, sound);
+    }
     setPaused(true);
     m.muted = volume === 0;
     m.volume = volume;
@@ -518,10 +555,13 @@ function Player({
         .catch(() => setMessage("Scene unavailable. Reload to try again."));
     return () => {
       disposed = true;
+      if (m !== media.current) m.pause();
+      mixer.current?.disconnect();
+      mixer.current = null;
       engine.current?.dispose();
       engine.current = null;
     };
-  }, [item]);
+  }, [item, mixUrl]);
   useEffect(() => {
     engine.current?.mode();
   }, [score, focus]);
@@ -542,6 +582,8 @@ function Player({
         e.preventDefault();
         if (!e.repeat) toggle();
       }
+      if (mixUrl && !e.repeat && /^[123]$/.test(e.key))
+        chooseSound(Number(e.key) - 1);
       if (e.key === "f") fullscreen();
       if (e.key === "h") setFocus(!focus);
       if (e.key === "s" && !item.film) setScore(!score);
@@ -561,14 +603,21 @@ function Player({
     ref: (node: HTMLMediaElement | null) => {
       media.current = node;
     },
-    autoPlay: true,
+    autoPlay: !mixUrl,
+    onLoadedMetadata: (event: React.SyntheticEvent<HTMLMediaElement>) => {
+      if (mixUrl) setDuration(event.currentTarget.duration);
+    },
     playsInline: true,
     onPause: () => setPaused(true),
     onPlaying: () => {
       setMessage("");
       setPaused(false);
     },
-    onError: () => setMessage("This recording could not be loaded."),
+    onError: () => {
+      // A missing mix should never prevent normal stereo playback.
+      if (mixUrl) setUnavailable((ids) => new Set(ids).add(item.id));
+      else setMessage("This recording could not be loaded.");
+    },
     onTimeUpdate: () => setTime(media.current?.currentTime || 0),
     onEnded: () => {
       if (continuous) step(1);
@@ -624,7 +673,12 @@ function Player({
           />
         ) : (
           <>
-            <audio {...attrs} src={mediaBase + "/audio/" + item.id + ".m4a"} />
+            <audio
+              key={mixUrl}
+              crossOrigin={mixUrl ? "anonymous" : undefined}
+              {...attrs}
+              src={mixUrl ?? mediaBase + "/audio/" + item.id + ".m4a"}
+            />
             <canvas />
           </>
         )}
@@ -645,15 +699,31 @@ function Player({
           <input
             type="range"
             min="0"
-            max={item.duration}
+            max={duration}
             step=".01"
             value={time}
             aria-label="Seek"
             onChange={(e) => seek(+e.target.value)}
           />
-          <time>{fmt(Math.round(item.duration))}</time>
+          <time>{fmt(Math.round(duration))}</time>
         </div>
         <div className="rowControls">
+          {mixUrl && (
+            <div role="group" aria-label="Piano sound" className="pianoSounds">
+              <Piano aria-hidden="true" />
+              {sounds.map((label, i) => (
+                <button
+                  key={label}
+                  aria-pressed={i === sound}
+                  aria-keyshortcuts={String(i + 1)}
+                  title={label + " · " + (i + 1)}
+                  onClick={() => chooseSound(i)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="sound">
             <button
               aria-label={volume ? "Mute" : "Unmute"}
