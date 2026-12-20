@@ -24,7 +24,10 @@ for dir in piano audio films; do
   if [[ "$dir" == films ]]; then mime=video/mp4; fi
   aws s3 sync "public/$dir" "$dest/$dir" --content-type "$mime" --cache-control 'public,max-age=604800' --only-show-errors
 done
+aws s3 sync dist/share "$dest/share" --content-type image/jpeg --cache-control 'public,max-age=86400' --only-show-errors
+aws s3 sync dist/journeys "$dest/journeys" --content-type 'text/html; charset=utf-8' --cache-control 'no-cache,max-age=0,must-revalidate' --only-show-errors
 for file in mark.svg CREDITS.md credits.html index.html; do
   aws s3 cp "dist/$file" "$dest/$file" --cache-control 'no-cache,max-age=0,must-revalidate' --only-show-errors
 done
+node tools/deploy-router.mjs "$DIST_ID"
 aws cloudfront create-invalidation --distribution-id "$DIST_ID" --paths '/*' --query 'Invalidation.Id' --output text

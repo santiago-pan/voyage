@@ -44,3 +44,13 @@ Use the address bar to share the current view, or copy a card link from its cont
 - `/?search=Chopin` restores a search. `/?featured=clair-de-lune` selects a featured slide.
 
 Links open at the beginning. The browser may require a Play gesture. Within a player, mode changes and track changes replace the current URL so Back returns to the previous collection. The queue stays local to the history entry. Run `node tools/links.mjs` to test locally, or set VOYAGE_URL to a deployed site root including its trailing slash.
+
+## Social previews
+
+The homepage uses `public/share/voyage.jpg`. Each journey needs a 1200 × 627 JPEG under `public/share/<id>.jpg`. To render a new card, run the dev server and then `node tools/cards.mjs <id>` with Chrome installed. Review the title and note positions at feed size before committing. Without an ID the script regenerates every song card. It leaves the homepage image alone.
+
+The build adds Open Graph and Twitter Card tags to the homepage and generates two static HTML files per journey in `dist/journeys`. The app and its asset URLs stay the same. CloudFront's `voyage-piano-journeys` viewer-request function selects the file for a recognized journey and mode before cache lookup. The browser keeps the original query string. Films and collections use the homepage card.
+
+The AWS deployment uploads the cards and HTML before publishing any changed routing code. The deployer needs access to manage that CloudFront function and, on first setup, associate it with the distribution. A local Vite server does not run CloudFront routing.
+
+After deployment and cache invalidation, run `node tools/check-share.mjs` to compare the live responses with the local build. Use [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh a previously cached link before sharing it.

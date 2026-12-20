@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5187 --strictPort",
     "test:piano": "node tools/piano.mjs",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node tools/share.mjs",
     "preview": "vite preview",
     "test": "node tools/links.mjs && node tools/originals.mjs && node tools/check.mjs && node tools/playback.mjs"
   },
