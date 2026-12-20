@@ -7,7 +7,7 @@
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=originals">Originals</a>
     &nbsp; · &nbsp;
-    <a href="https://voyage.pancarneiro.com/?page=journeys">All 17 journeys</a>
+    <a href="https://voyage.pancarneiro.com/?page=journeys">All 27 journeys</a>
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=cinema">Cinema</a>
   </p>
@@ -22,6 +22,10 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 - **Immerse** · [Drift through Debussy’s *Clair de Lune*](https://voyage.pancarneiro.com/?journey=clair-de-lune). The camera follows the music. Press **H** to let the controls disappear.
 - **Score** · [Follow the opening of Beethoven’s *Moonlight Sonata*](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1&mode=score). Watch the triplets on the keyboard while the low notes stay lit beneath them.
 - **Cinema** · [Watch *Clair de Lune* under the Milky Way](https://voyage.pancarneiro.com/?film=clair-de-lune-milky-way). Three full-length 1080p films are ready for a big screen. Turn on continuous playback to let one flow into the next.
+
+## Quiet Classics
+
+[Listen to the ten pieces in sequence](https://voyage.pancarneiro.com/?page=quiet-classics), from Schumann’s *Träumerei* to Schubert’s G-flat Impromptu. Each performance follows a published score from the [Mutopia Project](https://www.mutopiaproject.org/). See the [edition credits](public/CREDITS.md#quiet-classics) for source links and licenses.
 
 ## Choose your piano
 
@@ -54,7 +58,7 @@ Copy the address bar to share a piece, a film, or even [a search for Chopin](htt
 
 ## Run locally
 
-Install **Node.js 22.12+**, npm and [Git LFS](https://git-lfs.com/). The recordings and films add about 1.2 GB to the initial download.
+Install **Node.js 22.12+**, npm and [Git LFS](https://git-lfs.com/). The recordings and films add about 1.6 GB to the initial download.
 
 ```sh
 git lfs install

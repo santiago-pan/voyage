@@ -356,6 +356,10 @@ article {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.card[data-collection="quiet-classics"] strong {
+  white-space: normal;
+  text-wrap: balance;
+}
 .card > span {
   color: var(--dim);
   font-size: 14px;

@@ -1,5 +1,9 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const catalog = JSON.parse(
+  await readFile(new URL("../src/catalog.json", import.meta.url)),
+);
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--mute-audio"],
@@ -19,7 +23,7 @@ try {
   const hrefs = async () =>
     page.locator(".card").evaluateAll((cards) => cards.map((c) => c.href));
   const songs = await hrefs();
-  assert.equal(new Set(songs).size, 17);
+  assert.equal(new Set(songs).size, catalog.length);
   await page.locator(".card").first().click();
   await button("Score").click();
   assert.equal(path(), "?journey=moonlight-sonata-1&mode=score");
@@ -42,7 +46,10 @@ try {
   const search = page.url();
   await page.reload();
   await page.locator(".card").first().waitFor();
-  assert.equal(await page.locator(".card").count(), 3);
+  assert.equal(
+    await page.locator(".card").count(),
+    catalog.filter((item) => item.composer === "Frédéric Chopin").length,
+  );
   await page.locator(".card").first().click();
   await button("Close player").click();
   await page.waitForURL(search);
@@ -62,6 +69,16 @@ try {
     await dialog.waitFor({ state: "hidden" });
     assert.equal(path(), target === score ? "?page=journeys" : "?page=cinema");
   }
+  await page.goto(base + "?page=quiet-classics");
+  await page.locator(".card").first().waitFor();
+  const quiet = await hrefs();
+  assert.equal(new Set(quiet).size, 10);
+  assert(quiet.every((url) => songs.includes(url)));
+  await page.locator(".card").first().click();
+  await button("Next").click();
+  await page.waitForURL(quiet[1]);
+  await button("Close player").click();
+  await page.waitForURL(base + "?page=quiet-classics");
   await page.goto(base + "?journey=missing");
   await link("Play journey").waitFor();
   assert.deepEqual(errors, []);

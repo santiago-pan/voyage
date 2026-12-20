@@ -16,9 +16,26 @@ The performances below use MIDI editions from the [Mutopia Project](https://www.
 | `arabesque-1.mid` | Debussy, Première Arabesque, L. 66 ([Mutopia #1777](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1777)) | Keith OHara | Durand et Fils, 1904 | Public domain |
 | `the-entertainer.mid` | Joplin, The Entertainer ([Mutopia #263](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263)) | Chris Sawer | Original edition, 1902 | Public domain |
 
-Voyage includes stereo performances and note timelines rendered from these editions with Grand Piano’s tempo, dynamics and pedal settings. The Moonlight Sonata performance and timeline are shared under CC BY-SA 2.5. The Nocturne performance and timeline are shared under CC BY-SA 3.0. The remaining five pieces use Grand Piano’s built-in scores.
+Voyage includes stereo performances and note timelines rendered from these editions with Grand Piano’s tempo, dynamics and pedal settings. The Moonlight Sonata performance and timeline are shared under CC BY-SA 2.5. The Op. 9 No. 2 Nocturne performance and timeline are shared under CC BY-SA 3.0. The remaining five pieces use Grand Piano’s built-in scores.
 
-Piano samples by Alexander Holm, Salamander Grand Piano, Yamaha C5. Retuned, mixed, reverberated and encoded as AAC. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Piano samples by Alexander Holm, Salamander Grand Piano, Yamaha C5. Retuned, mixed, reverberated and encoded as AAC and FLAC. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+## Quiet Classics
+
+For Quiet Classics, Voyage adapted the tempo, dynamics and pedaling of these Mutopia MIDI editions. Each linked license covers the corresponding edition and its Voyage performances and note timeline. The public domain designations refer to the source editions. The piano sample credit applies throughout.
+
+| Journey | Piece | Edition maintainer | Source edition | License |
+|---|---|---|---|---|
+| `traumerei` | Robert Schumann — Träumerei, Op. 15 No. 7 ([Mutopia #504](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504)) | Ying-Chun Liu | Leichte Stucke, 1900 | Public domain |
+| `gnossienne-1` | Erik Satie — Gnossienne No. 1 ([Mutopia #2035](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2035)) | Knute Snortum | EDITIONS SALABERT, 22, Rue Chauchat. Paris, 1913 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `nocturne-op9-1` | Frédéric Chopin — Nocturne in B-flat minor, Op. 9 No. 1 ([Mutopia #582](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=582)) | Benjamin D. Esham | Schirmer, 1915, Ed. R. Joseffy | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) |
+| `venetian-boat-song` | Felix Mendelssohn — Venetian Boat Song, Op. 19 No. 6 ([Mutopia #1679](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1679)) | Ryan Prince | Breitkopf & Härtel, 1874-77 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `intermezzo-op118-2` | Johannes Brahms — Intermezzo in A major, Op. 118 No. 2 ([Mutopia #535](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=535)) | Aron Fay | N. Simrock, 1892 | Public domain |
+| `goldberg-aria` | Johann Sebastian Bach — Goldberg Variations, Aria, BWV 988 ([Mutopia #979](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=979)) | JD Erickson | Bach-Gesellschaft | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `prelude-b-minor` | Frédéric Chopin — Prelude in B minor, Op. 28 No. 6 ([Mutopia #469](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=469)) | Magnus Lewis-Smith | Edition Peters | Public domain |
+| `field-nocturne-5` | John Field — Nocturne No. 5 in B-flat major, H. 37 ([Mutopia #2137](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2137)) | Alex Schreiber | Neue Musik-Zeitung, 1889 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `gymnopedie-3` | Erik Satie — Gymnopédie No. 3 ([Mutopia #39](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=39)) | Evin Robertson | Dover Edition | Public domain |
+| `impromptu-d899-3` | Franz Schubert — Impromptu in G-flat major, D. 899 No. 3 ([Mutopia #1193](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1193)) | Ph. Raynaud | Breitkopf & Härtel, 1888 | Public domain |
 
 ## Voyage Originals
 

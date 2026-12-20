@@ -33,8 +33,10 @@ type Item = (typeof catalog)[number] & { film?: string };
 const mediaBase = (import.meta.env.VITE_MEDIA_BASE || "").replace(/\/$/, "");
 const originals = catalog.filter((s) => s.composer === "Voyage Originals");
 const original = originals[0];
+const quietClassics = catalog.filter((s) => s.collection === "quiet-classics");
 const journeys: Item[] = [
   ...[1, 2, 0, 3, 4, 10, 7, 8, 5, 6, 13, 11, 12, 9].map((i) => catalog[i]),
+  ...quietClassics,
   ...originals,
 ];
 const films: Item[] = [
@@ -61,8 +63,17 @@ const tabs = [
   "Saved",
   "All journeys",
   "Search",
+  "Quiet Classics",
 ];
-const pages = ["", "originals", "cinema", "saved", "journeys", "search"];
+const pages = [
+  "",
+  "originals",
+  "cinema",
+  "saved",
+  "journeys",
+  "search",
+  "quiet-classics",
+];
 const filmSlugs: Record<string, string> = {
   planet: "moonlight-sonata-planetary",
   deep: "clair-de-lune-deep-sky",
@@ -259,7 +270,11 @@ function App() {
         >
           {list.map((s) => (
             <article key={key(s)}>
-              <a className="card" {...start(s, list)}>
+              <a
+                className="card"
+                data-collection={s.collection}
+                {...start(s, list)}
+              >
                 <div className="cover">
                   <img loading="lazy" src={image(s)} alt="" />
                   <span className="duration">
@@ -293,11 +308,13 @@ function App() {
           ? all.filter((x) => saved.includes(key(x)))
           : tab === 4
             ? journeys
-            : all.filter((s) =>
-                normalize(
-                  [s.title, s.composer, s.mood, s.scene].join(" "),
-                ).includes(normalize(query.trim())),
-              );
+            : tab === 6
+              ? quietClassics
+              : all.filter((s) =>
+                  normalize(
+                    [s.title, s.composer, s.mood, s.scene].join(" "),
+                  ).includes(normalize(query.trim())),
+                );
   return (
     <>
       <div inert={!!playing}>
@@ -379,6 +396,7 @@ function App() {
               </div>
             </div>
             {shelf("Explore journeys", journeys, true, 4)}
+            {shelf("Quiet Classics", quietClassics, true, 6)}
             {shelf("Ambient cinema", films, false, 2)}
           </>
         ) : (
@@ -400,6 +418,7 @@ function App() {
                 />
               </label>
             )}
+            {tab === 6 && <p>Ten pieces for quiet listening · 36 minutes</p>}
             {tab === 2 && <p>Full-length piano films · 1080p</p>}
             {tab === 1 && <p>Original piano music composed for Voyage.</p>}
             {results.length ? (

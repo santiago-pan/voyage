@@ -25,10 +25,22 @@ def render(i,hero=False):
  def tint(v,c):return v[...,None]*color(c)
  palettes=[([41,112,133],[255,198,144]),([49,69,178],[155,202,255]),([106,57,152],[255,166,218]),([159,58,33],[255,188,109]),([42,77,145],[111,248,218]),([152,86,39],[255,210,151]),([68,86,149],[238,143,214])]
  cold,warm=palettes[i%7] if not hero else ([75,66,156],[255,172,129])
+ if not hero and i>=17:
+  rgb=[list(bytes.fromhex(c[1:])) for c in library[i]['colors']]
+  cold=np.array(rgb[1])*.79;warm=np.array(rgb[0])*.65+np.array(rgb[2])*.35
  cx,cy,r=(1.54,.47,.284) if hero else [(.81,.52,.28),(1.06,.53,.33),(.68,.53,.19),(.94,.49,.29),(.84,.5,.18)][i%5]
+ if not hero and i==23:
+  cx,cy,r=.54,.68,.235
+  cold,warm=[26,81,110],[132,242,219]
+ if not hero and i==24:
+  cold,warm=[53,108,155],[243,187,154]
+ if not hero and i==26:
+  cold,warm=[32,69,159],[226,143,194]
  X=x-cx;Y=y-cy
  a=fb(x*3,y*3);b=fb(6*x+1.5*a,6*y+a+12);c=fb(x*13+2*b,y*13+2*a)
  cloud=Y+.46*X+.32*a+.08*b+.04*c
+ if not hero and i in (23,24,26):
+  cloud=cloud-.82*X
  dust=np.exp(-abs(cloud)*6.5)
  im=color([5,6,16])+tint((.16+1.45*dust)*clamp(.65+a+b*.6+c*.31)**1.55,cold)
  im+=tint(np.exp(-abs(cloud-.02)*20)*clamp(b+.48+c*.25)**2,warm)
@@ -73,9 +85,10 @@ def render(i,hero=False):
    hot=np.exp(-((U+1.05)/.86)**2)
    im+=tint(visible*(lines+.13*np.exp(-abs(q-1.8)*3))*(.48+.85*hot),warm)
    im+=tint(visible*lines*.58,cold)
- if not hero and i in [2,3,7,9,11,14]:
+ if not hero and i in [2,3,7,9,11,14,17,20,24,26]:
   u=x-.82;v=y-.5
-  if i in (2,7,14):
+  if i in (2,7,14,17,24,26):
+   if i in (24,26):v=-v
    u,v=u*.94-v*.34,(v*.94+u*.34)*(1.55 if i==14 else 2.3)
    q=np.hypot(u,v)
    f=np.arctan2(v,u)-np.log(.075+q)*2.5
@@ -96,8 +109,10 @@ def render(i,hero=False):
  elif hero or i%5!=4:planet(cx,cy,r,hero or i%5 in [0,2],.34 if hero else .5-.11*(i%7))
  if hero:
   planet(.98,.31,.043,False,0,True);planet(1.98,.59,.024,False,0,True)
+ if i==23 and not hero:planet(1.09,.34,.087,False,0,True)
+ if i==24 and not hero:planet(.34,.77,.191,False,0,True)
  if i==12 and not hero:planet(1.18,.27,.078,False,0,True)
- if hero or i not in (2,3,7,9,11,14):sx,sy=(cx-.74*r,cy-.67*r)
+ if hero or i not in (2,3,7,9,11,14,17,20,24,26):sx,sy=(cx-.74*r,cy-.67*r)
  d=np.hypot(x-sx,y-sy)
  im+=tint(.44*np.exp(-d*4/r)+.9*np.exp(-d*22/r)+np.exp(-abs(y-sy)*380-abs(x-sx)*7)*.53,warm)
  im+=rng.normal(0,1.65,(h,w,1))
@@ -105,4 +120,4 @@ def render(i,hero=False):
  Image.fromarray(np.uint8(np.clip(im,0,255))).save('public/art/'+name+'.webp',quality=93)
 if __name__=='__main__':
  render(14,True)
- for i in range(15):render(i)
+ for i in [*range(15),*range(17,len(library))]:render(i)

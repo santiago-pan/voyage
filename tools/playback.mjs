@@ -1,5 +1,9 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const catalog = JSON.parse(
+  await readFile(new URL("../src/catalog.json", import.meta.url)),
+);
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--mute-audio"],
@@ -17,12 +21,12 @@ try {
   page.on("console", (m) => {
     if (m.type() === "error") console.log(m.text().slice(0, 200));
   });
-  await page.goto("http://127.0.0.1:5187/");
+  await page.goto(process.env.VOYAGE_URL || "http://127.0.0.1:5187/");
   const button = (name) => page.getByRole("button", { name, exact: true });
   await page.waitForTimeout(1000);
   await page.screenshot({ path: "/tmp/voy-list.png" });
   for (const [tab, count, tag] of [
-    ["All journeys", 17, "audio"],
+    ["All journeys", catalog.length, "audio"],
     ["Cinema", 3, "video"],
   ]) {
     if (tag === "audio")

@@ -219,5 +219,145 @@
       "#96cddd",
       "#be849a"
     ]
+  },
+  {
+    "id": "traumerei",
+    "title": "Tr\u00e4umerei, Op. 15 No. 7",
+    "composer": "Robert Schumann",
+    "scene": "Afterimage",
+    "mood": "Tender",
+    "colors": [
+      "#ffdfbc",
+      "#cd91ac",
+      "#997cdb"
+    ],
+    "duration": 142.648,
+    "collection": "quiet-classics"
+  },
+  {
+    "id": "gnossienne-1",
+    "title": "Gnossienne No. 1",
+    "composer": "Erik Satie",
+    "scene": "Blue Labyrinth",
+    "mood": "Mysterious",
+    "colors": [
+      "#9ee5e4",
+      "#5576ae",
+      "#c494ec"
+    ],
+    "duration": 209.9947,
+    "collection": "quiet-classics"
+  },
+  {
+    "id": "nocturne-op9-1",
+    "title": "Nocturne in B-flat minor, Op. 9 No. 1",
+    "composer": "Fr\u00e9d\u00e9ric Chopin",
+    "scene": "Violet Hour",
+    "mood": "Yearning",
+    "colors": [
+      "#f4d0e7",
+      "#9a7dda",
+      "#699feb"
+    ],
+    "duration": 327.8587,
+    "collection": "quiet-classics"
+  },
+  {
+    "id": "venetian-boat-song",
+    "title": "Venetian Boat Song, Op. 19 No. 6",
+    "composer": "Felix Mendelssohn",
+    "scene": "Moonlit Canal",
+    "mood": "Wistful",
+    "colors": [
+      "#a6dfed",
+      "#427db3",
+      "#efbd85"
+    ],
+    "duration": 151.68,
+    "collection": "quiet-classics"
+  },
+  {
+    "id": "intermezzo-op118-2",
+    "title": "Intermezzo in A major, Op. 118 No. 2",
+    "composer": "Johannes Brahms",
+    "scene": "Autumn Light",
+    "mood": "Warm",
+    "colors": [
+      "#ffdda0",
+      "#c37d65",
+      "#9188cd"
+    ],
+    "duration": 323.4613,
+    "collection": "quiet-classics"
+  },
+  {
+    "id": "goldberg-aria",
+    "title": "Goldberg Variations, Aria, BWV 988",
+    "composer": "Johann Sebastian Bach",
+    "scene": "First Light",
+    "mood": "Serene",
+    "colors": [
+      "#ffe3ab",
+      "#a0dabe",
+      "#65a9c1"
+    ],
+    "duration": 132.12,
+    "collection": "quiet-classics"
+  },
+  {
+    "id": "prelude-b-minor",
+    "title": "Prelude in B minor, Op. 28 No. 6",
+    "composer": "Fr\u00e9d\u00e9ric Chopin",
+    "scene": "Low Tide",
+    "mood": "Melancholic",
+    "colors": [
+      "#a4b9ea",
+      "#6678a8",
+      "#8fcaba"
+    ],
+    "duration": 118.8933,
+    "collection": "quiet-classics"
+  },
+  {
+    "id": "field-nocturne-5",
+    "title": "Nocturne No. 5 in B-flat major, H. 37",
+    "composer": "John Field",
+    "scene": "Pearl Mist",
+    "mood": "Dreamlike",
+    "colors": [
+      "#ffecdf",
+      "#aaabea",
+      "#79d7d1"
+    ],
+    "duration": 239.272,
+    "collection": "quiet-classics"
+  },
+  {
+    "id": "gymnopedie-3",
+    "title": "Gymnop\u00e9die No. 3",
+    "composer": "Erik Satie",
+    "scene": "Pale Horizon",
+    "mood": "Solitary",
+    "colors": [
+      "#c0e0ff",
+      "#7190bd",
+      "#dcc7ac"
+    ],
+    "duration": 172.8,
+    "collection": "quiet-classics"
+  },
+  {
+    "id": "impromptu-d899-3",
+    "title": "Impromptu in G-flat major, D. 899 No. 3",
+    "composer": "Franz Schubert",
+    "scene": "Endless River",
+    "mood": "Reflective",
+    "colors": [
+      "#99d2ff",
+      "#6c9cea",
+      "#eeb5ca"
+    ],
+    "duration": 355.7547,
+    "collection": "quiet-classics"
   }
 ]
