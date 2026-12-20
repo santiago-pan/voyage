@@ -93,12 +93,12 @@ Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
 https://creativecommons.org/licenses/by/3.0/
 The samples were retuned, mixed, reverberated and encoded for this recording.
 
-### Until the Sun Touches the Sea · Ring Pass
+### Until the Sun Touches the Sea · The Shoreless Sea
 
 Voyage Originals, No. 6 · Solo piano in F-sharp minor, 4/4
 Original composition and programmed performance created with Claude (Anthropic) for Voyage.
 Written in homage to the Balearic sunset music of Café del Mar. It quotes no melody or recording.
-Ring Pass, a low flight over the icy rings of an imagined giant planet, uses the original performance. Scene, camera and lighting were designed and programmed with Claude (Anthropic) for Voyage. This version adds ideas from Daybreak Passage: ringlets, flattened ice, a darker sky and a deeper sunset.
+The Shoreless Sea, a low flight over the icy rings of an imagined giant planet through a field of towering ice, uses the original performance. Scene, camera and lighting were designed and programmed with Claude (Anthropic) for Voyage. It is the third version of the Ring Pass film.
 Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
 https://creativecommons.org/licenses/by/3.0/
 The samples were retuned, mixed, reverberated and encoded for this recording.

@@ -58,7 +58,7 @@ try {
   const movies = await hrefs();
   assert.equal(new Set(movies).size, 6);
   assert(movies.includes(base + "?film=daybreak-passage"));
-  assert(movies.includes(base + "?film=until-the-sun-touches-the-sea-ring-pass"));
+  assert(movies.includes(base + "?film=the-shoreless-sea"));
   assert(movies.includes(base + "?film=ground-in-c-minor-eclipse"));
   for (const target of [...movies, score]) {
     await page.goto(target);
@@ -73,26 +73,28 @@ try {
       const src = await page.locator("video").getAttribute("src");
       assert(src.endsWith("/films/daybreak-passage.mp4"));
     }
-    if (target.endsWith("?film=until-the-sun-touches-the-sea-ring-pass")) {
-      assert.match(await page.locator(".now").innerText(), /Ring Pass/);
+    if (target.endsWith("?film=the-shoreless-sea")) {
+      assert.match(await page.locator(".now").innerText(), /The Shoreless Sea/);
       assert.equal(await page.locator(".pianist").count(), 0);
       const src = await page.locator("video").getAttribute("src");
-      assert(src.endsWith("/films/ring-pass-ii.mp4"));
+      assert(src.endsWith("/films/the-shoreless-sea.mp4"));
     }
     assert.equal(page.url(), target);
     await button("Close player").click();
     await dialog.waitFor({ state: "hidden" });
     assert.equal(path(), target === score ? "?page=journeys" : "?page=cinema");
   }
-  // The earlier Ring Pass II link opens Ring Pass.
-  await page.goto(base + "?film=until-the-sun-touches-the-sea-ring-pass-ii");
-  await dialog.waitFor();
-  assert.match(await page.locator(".now").innerText(), /Ring Pass/);
-  assert(
-    (await page.locator("video").getAttribute("src")).endsWith(
-      "/films/ring-pass-ii.mp4",
-    ),
-  );
+  // The earlier Ring Pass links open The Shoreless Sea.
+  for (const old of ["ring-pass", "ring-pass-ii"]) {
+    await page.goto(base + "?film=until-the-sun-touches-the-sea-" + old);
+    await dialog.waitFor();
+    assert.match(await page.locator(".now").innerText(), /The Shoreless Sea/);
+    assert(
+      (await page.locator("video").getAttribute("src")).endsWith(
+        "/films/the-shoreless-sea.mp4",
+      ),
+    );
+  }
   await page.goto(base + "?page=quiet-classics");
   await page.locator(".card").first().waitFor();
   const quiet = await hrefs();

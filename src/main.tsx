@@ -71,7 +71,7 @@ const films: Item[] = [
     film: "daybreak-passage",
     mix: "Electronic mix",
   },
-  { ...sunset, scene: "Ring Pass", film: "ring-pass-ii" },
+  { ...sunset, scene: "The Shoreless Sea", film: "the-shoreless-sea" },
 ];
 const featured = [original, journeys[0], journeys[1]];
 const key = (s: Item) => s.film || s.id;
@@ -109,12 +109,12 @@ const filmSlugs: Record<string, string> = {
   milky: "clair-de-lune-milky-way",
   eclipse: "ground-in-c-minor-eclipse",
   "daybreak-passage": "daybreak-passage",
-  "ring-pass-ii": "until-the-sun-touches-the-sea-ring-pass",
+  "the-shoreless-sea": "the-shoreless-sea",
 };
 // Earlier film links that now open another film.
 const filmAliases: Record<string, string> = {
-  "until-the-sun-touches-the-sea-ring-pass-ii":
-    "until-the-sun-touches-the-sea-ring-pass",
+  "until-the-sun-touches-the-sea-ring-pass": "the-shoreless-sea",
+  "until-the-sun-touches-the-sea-ring-pass-ii": "the-shoreless-sea",
 };
 function pageURL(tab: number, query = "", index = 0) {
   if (tab === 5) return "/?" + new URLSearchParams({ search: query });
