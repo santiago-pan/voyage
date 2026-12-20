@@ -56,7 +56,8 @@ try {
   await link("Cinema").click();
   await page.waitForURL(/page=cinema/);
   const movies = await hrefs();
-  assert.equal(new Set(movies).size, 4);
+  assert.equal(new Set(movies).size, 5);
+  assert(movies.includes(base + "?film=daybreak-passage"));
   assert(movies.includes(base + "?film=ground-in-c-minor-eclipse"));
   for (const target of [...movies, score]) {
     await page.goto(target);
@@ -65,6 +66,12 @@ try {
     await dialog.waitFor();
     if (target === score) await page.locator(".keys rect").first().waitFor();
     else await page.locator("video").waitFor();
+    if (target.endsWith("?film=daybreak-passage")) {
+      assert.match(await page.locator(".now").innerText(), /Electronic mix/);
+      assert.equal(await page.locator(".pianist").count(), 0);
+      const src = await page.locator("video").getAttribute("src");
+      assert(src.endsWith("/films/daybreak-passage.mp4"));
+    }
     assert.equal(page.url(), target);
     await button("Close player").click();
     await dialog.waitFor({ state: "hidden" });

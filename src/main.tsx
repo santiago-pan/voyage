@@ -39,7 +39,7 @@ import { PianistProfile } from "./PianistProfile";
 import catalog from "./catalog.json";
 import "./style.css";
 
-type Item = (typeof catalog)[number] & { film?: string };
+type Item = (typeof catalog)[number] & { film?: string; mix?: string };
 const mediaBase = (import.meta.env.VITE_MEDIA_BASE || "").replace(/\/$/, "");
 const originals = catalog.filter((s) => s.composer === "Voyage Originals");
 const original = originals[0];
@@ -54,11 +54,20 @@ const journeys: Item[] = [
   ...quietClassics,
   ...originals,
 ];
+const heartbeats = originals.find(
+  (s) => s.id === "the-space-between-heartbeats",
+)!;
 const films: Item[] = [
   { ...catalog[1], scene: "Planetary", film: "planet" },
   { ...catalog[2], scene: "Deep Sky", film: "deep" },
   { ...catalog[2], scene: "Milky Way", film: "milky" },
   { ...ground, scene: "Eclipse", film: "eclipse" },
+  {
+    ...heartbeats,
+    scene: "Daybreak Passage",
+    film: "daybreak-passage",
+    mix: "Electronic mix",
+  },
 ];
 const featured = [original, journeys[0], journeys[1]];
 const key = (s: Item) => s.film || s.id;
@@ -95,6 +104,7 @@ const filmSlugs: Record<string, string> = {
   deep: "clair-de-lune-deep-sky",
   milky: "clair-de-lune-milky-way",
   eclipse: "ground-in-c-minor-eclipse",
+  "daybreak-passage": "daybreak-passage",
 };
 function pageURL(tab: number, query = "", index = 0) {
   if (tab === 5) return "/?" + new URLSearchParams({ search: query });
@@ -303,7 +313,9 @@ function App() {
             <article key={key(s)}>
               <a
                 className="card"
-                data-collection={s.collection}
+                data-collection={
+                  s.composer === "Voyage Originals" ? "originals" : s.collection
+                }
                 {...start(s, list)}
               >
                 <div className="cover">
@@ -318,7 +330,7 @@ function App() {
                 <strong>{s.film ? s.scene : s.title}</strong>
                 <span>
                   {s.film ? name(s) + " · " : ""}
-                  {s.composer}
+                  {s.mix ?? s.composer}
                   {tab === 1 ? " · No. " + (originals.indexOf(s) + 1) : ""}
                 </span>
               </a>
@@ -343,7 +355,7 @@ function App() {
               ? quietClassics
               : all.filter((s) =>
                   normalize(
-                    [s.title, s.composer, s.mood, s.scene].join(" "),
+                    [s.title, s.composer, s.mood, s.scene, s.mix].join(" "),
                   ).includes(normalize(query.trim())),
                 );
   return (
@@ -450,7 +462,7 @@ function App() {
               </label>
             )}
             {tab === 6 && <p>Ten pieces for quiet listening · 36 minutes</p>}
-            {tab === 2 && <p>Full-length piano films · 1080p</p>}
+            {tab === 2 && <p>Full-length music films · 1080p</p>}
             {tab === 1 && <p>Original piano music composed for Voyage.</p>}
             {results.length ? (
               shelf("", results)
@@ -837,7 +849,7 @@ function Player({
         <div className="now">
           <b>{item.title}</b>
           <span>
-            {item.composer} · {item.scene}
+            {item.mix ?? item.composer} · {item.scene}
           </span>
           {pianist && (
             <PianistProfile

@@ -101,3 +101,11 @@ Written in homage to the Balearic sunset music of Café del Mar. It quotes no me
 Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
 https://creativecommons.org/licenses/by/3.0/
 The samples were retuned, mixed, reverberated and encoded for this recording.
+
+### The Space Between Heartbeats · Daybreak Passage
+
+Voyage Originals, No. 7 · Solo piano in E minor, 4/4
+Original composition, programmed performance and electronic arrangement created with OpenAI Codex for Voyage. The interactive journey uses solo piano. Daybreak Passage adds synthesizers, offbeat bass, echoes and percussion to the original piano performance. The film adapts Voyage Studio’s Ring Pass renderer, originally made with Claude (Anthropic).
+Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
+The samples were retuned, mixed, reverberated and encoded for Voyage.
+https://creativecommons.org/licenses/by/3.0/

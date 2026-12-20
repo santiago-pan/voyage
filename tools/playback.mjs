@@ -27,7 +27,7 @@ try {
   await page.screenshot({ path: "/tmp/voy-list.png" });
   for (const [tab, count, tag] of [
     ["All journeys", catalog.length, "audio"],
-    ["Cinema", 4, "video"],
+    ["Cinema", 5, "video"],
   ]) {
     if (tag === "audio")
       await page

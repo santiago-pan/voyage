@@ -411,5 +411,18 @@
       "#58c9d0"
     ],
     "duration": 320.85333
+  },
+  {
+    "id": "the-space-between-heartbeats",
+    "title": "The Space Between Heartbeats",
+    "composer": "Voyage Originals",
+    "scene": "Golden Orbit",
+    "mood": "Dreamlike and driving",
+    "colors": [
+      "#ffc37c",
+      "#87bdf8",
+      "#e78f69"
+    ],
+    "duration": 224.31733
   }
 ]
