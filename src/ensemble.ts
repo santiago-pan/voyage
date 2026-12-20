@@ -1,8 +1,24 @@
 export const ensemble = [
-  { id: "adrian", name: "Adrian Vale" },
-  { id: "elodie", name: "Élodie Laurent" },
-  { id: "luna", name: "Luna Moretti" },
-  { id: "viktor", name: "Viktor Solberg" },
+  {
+    id: "adrian",
+    name: "Adrian Vale",
+    bio: "Adrian grew up turning pages for his father’s chamber trio. He learned to follow three parts at once and still loves the moment a quiet inner voice comes into focus. He plays Voyage’s original interpretations, keeping their pulse and dynamics intact.",
+  },
+  {
+    id: "elodie",
+    name: "Élodie Laurent",
+    bio: "Élodie spent her first years at the piano accompanying singers in Lyon. She still sings a melody to herself before she plays it. Listen for the little breath she takes before a high note and the way her left hand grows quieter when a theme returns.",
+  },
+  {
+    id: "luna",
+    name: "Luna Moretti",
+    bio: "As a child in Trieste, Luna practised after her little brother fell asleep in the next room. She learned how softly a hammer could touch a string and still make it sing. Today she gives a note time to fade before the next phrase begins.",
+  },
+  {
+    id: "viktor",
+    name: "Viktor Solberg",
+    bio: "Viktor played double bass in a youth orchestra in Bergen before he settled at the piano. He still learns a new piece from the bottom up. Follow his left hand as a phrase gathers strength and you may hear the bass arrive a shade early.",
+  },
 ] as const;
 
 export type Pianist = (typeof ensemble)[number];

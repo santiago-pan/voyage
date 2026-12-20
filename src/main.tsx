@@ -32,6 +32,7 @@ import {
   recordingId,
   type Pianist,
 } from "./ensemble";
+import { PianistProfile } from "./PianistProfile";
 import catalog from "./catalog.json";
 import "./style.css";
 
@@ -615,6 +616,14 @@ function Player({
   useEffect(() => {
     const fs = () => setFull(!!document.fullscreenElement);
     function press(e: KeyboardEvent) {
+      // Let the profile handle Escape and keyboard activation without changing playback.
+      if (
+        root.current?.querySelector("dialog[open]") ||
+        (e.code === "Space" &&
+          e.target instanceof Element &&
+          e.target.closest(".pianist"))
+      )
+        return;
       if (
         e.target instanceof HTMLSelectElement ||
         e.metaKey ||
@@ -687,14 +696,7 @@ function Player({
           <span>
             {item.composer} · {item.scene}
           </span>
-          {pianist && (
-            <span
-              className="pianist"
-              title="The Voyage Ensemble · Virtual pianist"
-            >
-              Piano · {pianist.name}
-            </span>
-          )}
+          {pianist && <PianistProfile playing={pianist} />}
         </div>
         {!item.film && (
           <div className="modes">

@@ -62,6 +62,36 @@ try {
     const url = await source();
     assert(url.endsWith(`/piano/${prefix}${song}.flac`), url);
     if (i === 0) {
+      if (await page.locator("audio").evaluate((m) => m.paused))
+        await button("Play").click();
+      await page.waitForFunction(
+        () => document.querySelector("audio").currentTime > 0.1,
+      );
+      const before = await page.locator("audio").evaluate((m) => m.currentTime);
+      await label.click();
+      const profile = page.locator("dialog.profile");
+      await profile.waitFor();
+      assert(name.endsWith(await profile.locator("h2").innerText()));
+      for (const member of pianists.values()) {
+        await button(member).click();
+        assert.equal(await profile.locator("h2").innerText(), member);
+        await profile
+          .getByRole("img", { name: "Portrait of " + member })
+          .evaluate((img) => img.decode());
+        assert((await profile.locator("p").innerText()).length > 80);
+      }
+      await page.keyboard.press("Escape");
+      await profile.waitFor({ state: "hidden" });
+      assert(await label.evaluate((el) => document.activeElement === el));
+      assert(
+        await page
+          .locator("audio")
+          .evaluate((m, t) => !m.paused && m.currentTime > t, before),
+      );
+      await page.keyboard.press("Space");
+      await profile.waitFor();
+      await button("Close profile").click();
+      assert.equal(await source(), url);
       await button("Immerse").click();
       await button("Classic").click();
       await button("Score").click();
@@ -71,6 +101,12 @@ try {
       for (const width of [320, 1440]) {
         await page.setViewportSize({ width, height: 800 });
         assert(await label.evaluate((el) => el.scrollWidth <= el.clientWidth));
+        await label.click();
+        await profile.waitFor();
+        assert(
+          await profile.evaluate((el) => el.scrollWidth <= el.clientWidth),
+        );
+        await button("Close profile").click();
       }
     }
     await button("Next").click();

@@ -25,7 +25,7 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 
 ## The Voyage Ensemble
 
-Each of the [27 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage randomly chooses a virtual pianist and shows their name below the composer. As the queue moves on, a different pianist takes the next piece.
+Each of the [27 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage randomly chooses a virtual pianist and shows their name below the composer. Select the pianist’s name to see a portrait and read their story. You can browse all four profiles while the music continues. As the queue moves on, a different pianist takes the next piece.
 
 | Pianist | What to listen for |
 | --- | --- |

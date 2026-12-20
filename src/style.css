@@ -922,3 +922,158 @@ input[type="range"] {
     padding-block: 4px;
   }
 }
+
+.now .pianist {
+  justify-self: start;
+  gap: 7px;
+  min-height: 30px;
+  font-size: 13px;
+  border-radius: 20px;
+}
+.pianist img,
+.profileList img {
+  border-radius: 50%;
+}
+.now .pianist svg {
+  width: 14px;
+  opacity: 0.7;
+  transition: transform 0.2s;
+}
+.pianist:hover svg {
+  transform: translateX(3px);
+}
+.profile {
+  width: min(760px, 94vw);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  background: #10121e;
+  color: var(--cream);
+  border: 1px solid #fff2;
+  border-radius: 22px;
+  box-shadow: 0 24px 90px #0009;
+  overscroll-behavior: contain;
+}
+.profile::backdrop {
+  background: #030511ad;
+  backdrop-filter: blur(7px);
+}
+.profileBody {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  position: relative;
+}
+.profileClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border-radius: 50%;
+  background: #08091199;
+  width: 36px;
+  height: 36px;
+}
+.profileClose:hover {
+  background: #373947;
+}
+.portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+.profileText {
+  align-self: center;
+  padding: 42px 34px 32px;
+}
+.profileText small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+  color: #e9c69b;
+}
+.profileText h2 {
+  font: 500 42px/1.1 var(--serif);
+  margin: 10px 0 16px;
+}
+.profileText p {
+  font:
+    15px/1.62 "DM Sans Variable",
+    sans-serif;
+  color: #d6d6df;
+  margin: 0;
+}
+.profileList {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 14px;
+}
+.profileList button {
+  border-radius: 50%;
+  padding: 2px;
+  border: 1px solid transparent;
+}
+.profileList button:hover {
+  border-color: #fff6;
+}
+.profileList button[aria-pressed="true"] {
+  border-color: #e9c69b;
+}
+.profileCredit {
+  font-size: 12px;
+  color: var(--dim);
+}
+@media (max-width: 660px) {
+  .profile {
+    width: min(390px, 94vw);
+  }
+  .profileBody {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    height: min(34dvh, 80vw);
+    object-position: 50% 36%;
+  }
+  .profileText {
+    padding: 20px 22px;
+  }
+  .profileText h2 {
+    font-size: 34px;
+    margin: 6px 0 10px;
+  }
+  .profileText p {
+    font-size: 14px;
+  }
+  .profileList {
+    margin: 16px 0 9px;
+    gap: 9px;
+  }
+  .now .pianist {
+    font-size: 12px;
+  }
+}
+@media (min-width: 560px) and (max-height: 500px) {
+  .profile {
+    width: min(760px, 96vw);
+    max-height: 96dvh;
+  }
+  .profileBody {
+    grid-template-columns: 39% 1fr;
+  }
+  .portrait {
+    height: 100%;
+  }
+  .profileText {
+    padding: 22px 24px 16px;
+  }
+  .profileText h2 {
+    font-size: 32px;
+    margin: 6px 0 10px;
+  }
+  .profileText p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .profileList {
+    margin: 12px 0 6px;
+  }
+}
