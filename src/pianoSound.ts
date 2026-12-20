@@ -1,4 +1,6 @@
-export const sounds = ["Classic", "Concert", "Intimate"] as const;
+// The first button is the default. Keep the recorded FLAC pairs in file order.
+export const sounds = ["Intimate", "Classic", "Concert"] as const;
+const recordedPairs = ["Classic", "Concert", "Intimate"] as const;
 const preference = "voyage:pianoSound";
 
 export function preferredSound() {
@@ -31,12 +33,12 @@ export function pianoMixer(
   const source = context.createMediaElementSource(media);
   const split = context.createChannelSplitter(6);
   source.connect(split);
-  const gains = sounds.map((_, i) => {
+  const gains = recordedPairs.map((name, i) => {
     const stereo = context.createChannelMerger(2);
     split.connect(stereo, i * 2, 0);
     split.connect(stereo, i * 2 + 1, 1);
     const gain = context.createGain();
-    gain.gain.value = Number(initial === i);
+    gain.gain.value = Number(sounds[initial] === name);
     stereo.connect(gain).connect(context.destination);
     return gain;
   });
@@ -46,7 +48,11 @@ export function pianoMixer(
       // including when another selection interrupts a fade.
       const now = context.currentTime;
       gains.forEach(({ gain }, i) => {
-        gain.setTargetAtTime(Number(i === index), now, 0.045);
+        gain.setTargetAtTime(
+          Number(recordedPairs[i] === sounds[index]),
+          now,
+          0.045,
+        );
       });
       try {
         localStorage.setItem(preference, sounds[index]);

@@ -41,7 +41,9 @@ try {
   await page.locator("a.card").first().click();
   const visited = new Set();
   let selected = 0;
-  const labels = ["Classic", "Concert", "Intimate"];
+  const labels = ["Intimate", "Classic", "Concert"];
+  const recordedPairs = ["Classic", "Concert", "Intimate"];
+  assert.deepEqual(await sounds.getByRole("button").allTextContents(), labels);
   for (let i = 0; i < catalog.length; i++) {
     await page.waitForFunction(() => {
       const audio = document.querySelector("audio");
@@ -58,6 +60,10 @@ try {
       m.currentTime = m.duration * 0.37;
       return new URL(location.href).searchParams.get("journey");
     });
+    assert.deepEqual(
+      await page.evaluate(() => window.faders.map((node) => node.gain.value)),
+      recordedPairs.map((name) => Number(name === labels[selected])),
+    );
     assert(!visited.has(id));
     visited.add(id);
     assert.equal(
@@ -95,7 +101,7 @@ try {
             (node, index) =>
               Math.abs(node.gain.value - Number(index === k)) < 0.015,
           ),
-        selected,
+        recordedPairs.indexOf(labels[selected]),
       );
     }
     assert.deepEqual(await page.evaluate(() => window.interruptions), []);

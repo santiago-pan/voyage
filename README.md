@@ -29,7 +29,7 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 
 ## Choose your piano
 
-In any interactive journey, switch between **Classic**, **Concert** and **Intimate** while the music plays. Try the opening of [Moonlight Sonata](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1) to hear how the strings decay. Your choice follows you from piece to piece on this device. Cinema films keep their original soundtracks.
+Interactive journeys start with **Intimate** unless you have a saved preference. Switch to **Classic** or **Concert** while the music plays. Try the opening of [Moonlight Sonata](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1) to hear how the strings decay. Your choice follows you from piece to piece on this device. Cinema films keep their original soundtracks.
 
 ## Voyage Originals
 
@@ -48,7 +48,7 @@ Copy the address bar to share a piece, a film, or even [a search for Chopin](htt
 | --- | --- |
 | <kbd>Space</kbd> | Play or pause |
 | <kbd>←</kbd> / <kbd>→</kbd> | Move five seconds back or forward |
-| <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> | Classic / Concert / Intimate |
+| <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> | Intimate / Classic / Concert |
 | <kbd>S</kbd> | Switch between Score and Immerse |
 | <kbd>F</kbd> | Toggle fullscreen |
 | <kbd>H</kbd> | Hide or show controls |
