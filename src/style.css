@@ -943,7 +943,7 @@ input[type="range"] {
   transform: translateX(3px);
 }
 .profile {
-  width: min(760px, 94vw);
+  width: min(850px, 94vw);
   max-width: none;
   max-height: 92dvh;
   padding: 0;
@@ -960,7 +960,7 @@ input[type="range"] {
 }
 .profileBody {
   display: grid;
-  grid-template-columns: 44% 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 54%);
   position: relative;
 }
 .profileClose {
@@ -983,7 +983,7 @@ input[type="range"] {
 }
 .profileText {
   align-self: center;
-  padding: 42px 34px 32px;
+  padding: 36px 30px 22px;
 }
 .profileText small {
   font-size: 11px;
@@ -1005,7 +1005,7 @@ input[type="range"] {
 .profileList {
   display: flex;
   gap: 12px;
-  margin: 24px 0 14px;
+  margin: 18px 0 8px;
 }
 .profileList button {
   border-radius: 50%;
@@ -1075,5 +1075,149 @@ input[type="range"] {
   }
   .profileList {
     margin: 12px 0 6px;
+  }
+}
+.profileActions,
+.profileDefault {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.profileActions button,
+.profileDefault button {
+  min-height: 40px;
+  border-radius: 24px;
+  gap: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 1px solid #fff3;
+}
+.profileActions button {
+  flex: 1;
+}
+.profileActions button:first-child:enabled {
+  background: var(--cream);
+  color: #141520;
+}
+.profileActions button:disabled {
+  cursor: default;
+  color: var(--dim);
+}
+.profileActions button[aria-pressed="true"],
+.profileDefault button[aria-pressed="true"] {
+  background: #e9c69b17;
+  color: #edc598;
+  border-color: #e9c69b80;
+}
+.profileActions button:enabled:hover,
+.profileDefault button:enabled:hover {
+  border-color: var(--cream);
+}
+.profileDefault {
+  color: var(--dim);
+  font-size: 12px;
+  margin-top: 8px;
+  gap: 12px;
+}
+.profileDefault button {
+  flex: none;
+}
+.profileCredit.fiction {
+  margin-top: 14px;
+  font-size: 11px;
+}
+.profile .profileActions svg,
+.profile .profileDefault svg {
+  width: 15px;
+}
+@media (max-width: 660px) {
+  .profileText {
+    padding: 16px 18px;
+  }
+  .portrait {
+    height: min(27dvh, 68vw);
+  }
+  .profileText p {
+    line-height: 1.45;
+  }
+  .profileActions button,
+  .profileDefault button {
+    font-size: 12px;
+    padding: 6px 7px;
+  }
+  .profileActions,
+  .profileDefault {
+    gap: 6px;
+  }
+  .profileDefault {
+    font-size: 11px;
+  }
+}
+@media (min-width: 560px) and (max-height: 500px) {
+  .profile .portrait {
+    height: 100%;
+  }
+  .profileBody {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 62%);
+  }
+  .profileText {
+    padding: 16px 22px;
+  }
+}
+@media (max-width: 365px) {
+  .profileActions button svg {
+    display: none;
+  }
+  .profileText {
+    padding: 14px;
+  }
+  .profileList {
+    margin: 10px 0 6px;
+  }
+}
+@media (max-width: 559px) and (max-height: 700px) {
+  .profile {
+    max-height: 96dvh;
+  }
+  .portrait {
+    height: 21dvh;
+  }
+  .profileText h2 {
+    margin: 4px 0 6px;
+  }
+  .profileCredit.fiction {
+    margin-top: 8px;
+  }
+  .profileText p {
+    font-size: 13px;
+  }
+}
+@media (min-width: 560px) and (max-height: 500px) {
+  .profileBody {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 65%);
+  }
+  .profileText {
+    padding: 12px 20px;
+  }
+  .profileText p {
+    font-size: 13px;
+  }
+  .profileList,
+  .profileActions,
+  .profileDefault,
+  .profileCredit.fiction {
+    margin-top: 6px;
+  }
+  .profileList img {
+    width: 34px;
+    height: 34px;
+  }
+  .profileText h2 {
+    margin: 4px 0 6px;
+  }
+  .profileActions button,
+  .profileDefault button {
+    min-height: 34px;
   }
 }

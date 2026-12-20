@@ -47,3 +47,38 @@ export async function performance(id: string, pianist: Pianist) {
   for (const [index, ...note] of edits.default) notes[index] = note;
   return { ...track.default, notes };
 }
+
+const favoriteKey = "voyage:favoritePianist";
+
+export function loadFavorite() {
+  try {
+    const id = localStorage.getItem(favoriteKey);
+    return ensemble.find((p) => p.id === id);
+  } catch {
+    return undefined;
+  }
+}
+
+export function saveFavorite(pianist?: Pianist) {
+  try {
+    if (pianist) localStorage.setItem(favoriteKey, pianist.id);
+    else localStorage.removeItem(favoriteKey);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Each row keeps the same note index across all four recordings. Interpolate
+// between adjacent attacks, preserving the silence before and after the piece.
+export function correspondingTime(
+  time: number,
+  from: number[][],
+  to: number[][],
+) {
+  const next = from.findIndex((note) => note[0] > time);
+  if (next < 0) return time + to.at(-1)![0] - from.at(-1)![0];
+  const a = from[next - 1]?.[0] ?? 0;
+  const b = to[next - 1]?.[0] ?? 0;
+  return b + ((time - a) * (to[next][0] - b)) / (from[next][0] - a);
+}

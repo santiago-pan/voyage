@@ -166,7 +166,7 @@ const textures = [
 });
 
 let spiral;
-export function flight(R, audio, track) {
+export function flight(R, audio, track, clock = 0) {
   const C = R.querySelector("canvas"),
     g = C.getContext("2d"),
     S = R.querySelector(".keys");
@@ -575,7 +575,6 @@ export function flight(R, audio, track) {
     }
     g.restore();
   }
-  let clock = 0;
   // Score's silent opening has its own clock. Never advance the music or its notes.
   const intro = { age: 0, dust: 0, launch: 0, waiting: false };
   function resetIntro() {
@@ -1139,6 +1138,9 @@ export function flight(R, audio, track) {
   mode();
   return {
     mode,
+    get elapsed() {
+      return clock;
+    },
     dispose() {
       controller.abort();
       observer.disconnect();

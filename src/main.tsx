@@ -28,10 +28,13 @@ import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import { pianoMixer, preferredSound, pianoSource, sounds } from "./pianoSound";
 import {
   drawPianist,
+  loadFavorite,
+  saveFavorite,
   performance,
   recordingId,
   type Pianist,
 } from "./ensemble";
+import { switchPianist } from "./switchPianist";
 import { PianistProfile } from "./PianistProfile";
 import catalog from "./catalog.json";
 import "./style.css";
@@ -98,9 +101,10 @@ function mediaURL(item: Item, score = false) {
 }
 type PlayerHistory = { origin: string; queue: string[] };
 function readRoute(
-  previous?: { playing: Item | null; pianist?: Pianist },
+  previous?: { playing: Item | null; pianist?: Pianist; favorite?: Pianist },
   repeat = false,
 ) {
+  const favorite = previous ? previous.favorite : loadFavorite();
   const params = new URLSearchParams(location.search);
   const playing =
     films.find((s) => filmSlugs[s.film!] === params.get("film")) ??
@@ -134,9 +138,10 @@ function readRoute(
     ),
     query: browse.get("search") ?? "",
     playing,
+    favorite,
     pianist:
       playing && !playing.film && (repeat || playing !== previous?.playing)
-        ? drawPianist(previous?.pianist)
+        ? (favorite ?? drawPianist(previous?.pianist))
         : previous?.pianist,
     score: !playing?.film && params.get("mode") === "score",
     queue: playing && queue?.includes(playing) ? queue : pool,
@@ -462,6 +467,12 @@ function App() {
         <Player
           item={playing}
           pianist={playing.film ? undefined : route.pianist}
+          favorite={route.favorite}
+          onPianist={(pianist, favorite) => {
+            setRoute((prev) =>
+              prev.playing === playing ? { ...prev, pianist, favorite } : prev,
+            );
+          }}
           queue={queue}
           score={score}
           setScore={(value) => navigate(mediaURL(playing, value), true, entry)}
@@ -477,6 +488,8 @@ function App() {
 function Player({
   item,
   pianist,
+  favorite,
+  onPianist,
   queue,
   score,
   setScore,
@@ -485,6 +498,8 @@ function Player({
 }: {
   item: Item;
   pianist?: Pianist;
+  favorite?: Pianist;
+  onPianist: (p: Pianist, favorite?: Pianist) => void;
   queue: Item[];
   score: boolean;
   setScore: (v: boolean) => void;
@@ -514,8 +529,44 @@ function Player({
   const mixer = useRef<ReturnType<typeof pianoMixer> | null>(null);
   const [sound, setSound] = useState(preferredSound);
   const [duration, setDuration] = useState(item.duration);
+  const [request, setRequest] = useState<{
+    item: Item;
+    to: Pianist;
+    favorite?: Pianist;
+  }>();
+  const [feedback, setFeedback] = useState("");
+  const pending = request?.item === item ? request : undefined;
+  const incoming = useRef<HTMLAudioElement>(null);
+  const incomingMixer = useRef<typeof mixer.current>(null);
+  const level = useRef(volume);
+  const prepared = useRef<{
+    elapsed: number;
+    node: HTMLAudioElement;
+    mixer: typeof mixer.current;
+  } | null>(null);
+  const nextId = pending && recordingId(item.id, pending.to);
+  const nextMix =
+    nextId && !unavailable.has(nextId)
+      ? pianoSource(nextId, mediaBase)
+      : undefined;
+
+  function commitChoice(to: Pianist, preference?: Pianist) {
+    const stored = preference === favorite || saveFavorite(preference);
+    setFeedback(
+      stored ? "" : "This preference is only available for this visit.",
+    );
+    onPianist(to, preference);
+    setRequest(undefined);
+  }
+  function choosePianist(to: Pianist, preference?: Pianist) {
+    setFeedback("");
+    if (to === pianist) commitChoice(to, preference);
+    else setRequest({ item, to, favorite: preference });
+  }
+
   function chooseSound(i: number) {
     mixer.current?.select(i);
+    incomingMixer.current?.select(i);
     setSound(i);
   }
   useEffect(
@@ -527,7 +578,10 @@ function Player({
   const list = queue.filter((s) => !!s.film === !!item.film);
   function step(d: number) {
     const n = list.findIndex((s) => key(s) === key(item));
-    if (list.length === 1 && item.film) {
+    if (
+      list.length === 1 &&
+      (item.film || (favorite && favorite === pianist))
+    ) {
       media.current!.currentTime = 0;
       resume();
     } else change(list[(n + d + list.length) % list.length]);
@@ -578,22 +632,33 @@ function Player({
     let disposed = false;
     const m = media.current!;
     setMessage("");
-    setTime(0);
-    setDuration(item.duration);
-    if (mixUrl) {
-      context.current ??= new AudioContext();
-      mixer.current = pianoMixer(context.current, m, sound);
+    const elapsed = prepared.current?.node === m ? prepared.current.elapsed : 0;
+    if (prepared.current?.node === m) {
+      // The keyed incoming element is already cued and may already be playing.
+      mixer.current = prepared.current.mixer;
+      prepared.current = null;
+      setTime(m.currentTime);
+      setDuration(m.duration);
+      setPaused(m.paused);
+    } else {
+      setTime(0);
+      setDuration(item.duration);
+      if (mixUrl) {
+        context.current ??= new AudioContext();
+        mixer.current = pianoMixer(context.current, m, sound);
+      }
+      setPaused(true);
+      m.muted = volume === 0;
+      m.volume = volume;
+      m.defaultPlaybackRate = speed;
+      m.playbackRate = speed;
+      resume();
     }
-    setPaused(true);
-    m.muted = volume === 0;
-    m.volume = volume;
-    m.defaultPlaybackRate = speed;
-    m.playbackRate = speed;
-    resume();
     if (pianist)
       Promise.all([import("./flight"), performance(item.id, pianist)])
         .then(([{ flight }, timeline]) => {
-          if (!disposed) engine.current = flight(root.current, m, timeline);
+          if (!disposed)
+            engine.current = flight(root.current, m, timeline, elapsed);
         })
         .catch(() => setMessage("Scene unavailable. Reload to try again."));
     return () => {
@@ -610,6 +675,77 @@ function Player({
       engine.current = null;
     };
   }, [item, mixUrl, pianist]);
+
+  useEffect(() => {
+    setRequest(undefined);
+    setFeedback("");
+  }, [item]);
+
+  useEffect(() => {
+    if (!pending || !pianist || !nextId) return;
+    const current = media.current!;
+    const next = incoming.current!;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    let promoted = false;
+    let disposed = false;
+
+    let nextMixer: typeof mixer.current = null;
+    if (nextMix) {
+      context.current ??= new AudioContext();
+      nextMixer = pianoMixer(context.current, next, sound);
+    }
+    incomingMixer.current = nextMixer;
+    const cancel = () => controller.abort();
+    for (const event of ["seeking", "pause", "play", "ended", "ratechange"])
+      current.addEventListener(event, cancel);
+    switchPianist(
+      item.id,
+      pianist,
+      pending.to,
+      current,
+      next,
+      controller.signal,
+      () => level.current,
+    )
+      .then(() => {
+        controller.signal.throwIfAborted();
+        next.volume = level.current;
+        next.muted = current.muted;
+        prepared.current = {
+          node: next,
+          mixer: nextMixer,
+          elapsed: engine.current?.elapsed ?? 0,
+        };
+        promoted = true;
+        commitChoice(pending.to, pending.favorite);
+      })
+      .catch(() => {
+        if (disposed) return;
+        if (nextMix && next.error)
+          setUnavailable((ids) => new Set(ids).add(nextId));
+        else {
+          setRequest(undefined);
+          setFeedback("Couldn’t switch pianists. Please try again.");
+        }
+      });
+    return () => {
+      disposed = true;
+      incomingMixer.current = null;
+      clearTimeout(timeout);
+      for (const event of ["seeking", "pause", "play", "ended", "ratechange"])
+        current.removeEventListener(event, cancel);
+      controller.abort();
+      if (!promoted) {
+        next.pause();
+        next.removeAttribute("src");
+        next.load();
+        nextMixer?.disconnect();
+        if (current === media.current) current.volume = level.current;
+      }
+    };
+  }, [pending, nextId, nextMix, pianist, item]);
+
   useEffect(() => {
     engine.current?.mode();
   }, [score, focus]);
@@ -696,7 +832,16 @@ function Player({
           <span>
             {item.composer} · {item.scene}
           </span>
-          {pianist && <PianistProfile playing={pianist} />}
+          {pianist && (
+            <PianistProfile
+              key={item.id}
+              playing={pianist}
+              favorite={favorite}
+              choose={choosePianist}
+              loading={pending?.to}
+              feedback={feedback}
+            />
+          )}
         </div>
         {!item.film && (
           <div className="modes">
@@ -730,12 +875,23 @@ function Player({
           />
         ) : (
           <>
-            <audio
-              key={mixUrl ?? recording}
-              crossOrigin={mixUrl ? "anonymous" : undefined}
-              {...attrs}
-              src={mixUrl ?? mediaBase + "/audio/" + recording + ".m4a"}
-            />
+            {[
+              <audio
+                key={mixUrl ?? recording}
+                crossOrigin={mixUrl ? "anonymous" : undefined}
+                {...attrs}
+                src={mixUrl ?? mediaBase + "/audio/" + recording + ".m4a"}
+              />,
+              nextId && (
+                <audio
+                  key={nextMix ?? nextId}
+                  ref={incoming}
+                  preload="auto"
+                  crossOrigin={nextMix ? "anonymous" : undefined}
+                  src={nextMix ?? mediaBase + "/audio/" + nextId + ".m4a"}
+                />
+              ),
+            ]}
             <canvas />
           </>
         )}
@@ -788,7 +944,9 @@ function Player({
                 const m = media.current!;
                 m.muted = !!volume;
                 m.volume = volume ? 0 : 0.8;
-                setVolume(volume ? 0 : 0.8);
+                level.current = volume ? 0 : 0.8;
+                if (incoming.current) incoming.current.muted = m.muted;
+                setVolume(level.current);
               }}
             >
               {volume ? <Volume2 /> : <VolumeX />}
@@ -801,7 +959,9 @@ function Player({
               max="1"
               step=".01"
               onChange={(e) => {
-                setVolume(+e.target.value);
+                level.current = +e.target.value;
+                if (incoming.current) incoming.current.muted = false;
+                setVolume(level.current);
                 media.current!.muted = false;
                 media.current!.volume = +e.target.value;
               }}
