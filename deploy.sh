@@ -8,8 +8,10 @@ export AWS_DEFAULT_REGION="${REGION:-eu-central-1}" AWS_PAGER=""
 node --input-type=module <<'JS'
 import { readFileSync, statSync } from 'node:fs';
 for (const {id} of JSON.parse(readFileSync('src/catalog.json', 'utf8'))) {
-  for (const file of [`public/piano/${id}.flac`, `public/audio/${id}.m4a`]) {
-    if (statSync(file).size < 1024) throw Error(`Run git lfs pull to restore ${file}`);
+  for (const prefix of ['', 'elodie/', 'luna/', 'viktor/']) {
+    for (const file of [`public/piano/${prefix}${id}.flac`, `public/audio/${prefix}${id}.m4a`]) {
+      if (statSync(file).size < 1024) throw Error(`Run git lfs pull to restore ${file}`);
+    }
   }
 }
 JS

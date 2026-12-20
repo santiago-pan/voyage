@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5187 --strictPort",
+    "test:ensemble": "node tools/ensemble.mjs",
     "test:piano": "node tools/piano.mjs",
     "build": "tsc --noEmit && vite build && node tools/share.mjs",
     "preview": "vite preview",

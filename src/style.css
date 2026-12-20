@@ -484,6 +484,9 @@ footer a {
   color: var(--dim);
   font-size: 13px;
 }
+.now .pianist {
+  color: var(--cream);
+}
 .modes {
   background: #ffffff0a;
   border-radius: 30px;

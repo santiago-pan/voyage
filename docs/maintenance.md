@@ -54,3 +54,7 @@ The build adds Open Graph and Twitter Card tags to the homepage and generates tw
 The AWS deployment uploads the cards and HTML before publishing any changed routing code. The deployer needs access to manage that CloudFront function and, on first setup, associate it with the distribution. A local Vite server does not run CloudFront routing.
 
 After deployment and cache invalidation, run `node tools/check-share.mjs` to compare the live responses with the local build. Use [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh a previously cached link before sharing it.
+
+## The Voyage Ensemble
+
+Each interactive journey draws a virtual pianist on entry. Adrian Vale uses the original media and notes. The other three use matching subdirectories under both media roots (`elodie`, `luna`, `viktor`) and sparse replacement rows in `src/performances/<pianist>-<id>.json`. A row is the original zero-based note index followed by the five note fields used by flight.js. Keep the note order and regenerate these files together if the score changes. The studio scripts live in `experiments/pianists`. Include the nested media directories on the media host and run `npm run test:ensemble` with the dev server running.

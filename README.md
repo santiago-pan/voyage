@@ -23,13 +23,30 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 - **Score** · [Follow the opening of Beethoven’s *Moonlight Sonata*](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1&mode=score). Watch the triplets on the keyboard while the low notes stay lit beneath them.
 - **Cinema** · [Watch *Clair de Lune* under the Milky Way](https://voyage.pancarneiro.com/?film=clair-de-lune-milky-way). Three full-length 1080p films are ready for a big screen. Turn on continuous playback to let one flow into the next.
 
+## The Voyage Ensemble
+
+Each of the [27 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage randomly chooses a virtual pianist and shows their name below the composer. As the queue moves on, a different pianist takes the next piece.
+
+| Pianist | What to listen for |
+| --- | --- |
+| **Adrian Vale** | The original Voyage performance, with its timing and dynamics intact. |
+| **Élodie Laurent** | A slight hesitation before a melody note, with the accompaniment falling back as the theme returns. |
+| **Luna Moretti** | A softer touch and a little more space after the melody settles. |
+| **Viktor Solberg** | A firmer bass and a gentle push toward the next arrival. |
+
+Try [*The Light You Left On*](https://voyage.pancarneiro.com/?journey=the-light-you-left-on&mode=score). Listen to the opening melody, then hear how it returns near the end. Most notes stay the same across all four takes. The differences come through in a few phrases.
+
+The same pianist stays with you when you pause, seek, switch piano sounds or move between Immerse and Score. The stars and keys follow that performance’s timing and touch. A shared link opens the piece and listening mode with a fresh draw. Cinema keeps its original soundtracks.
+
+The four pianists are fictional characters created for Voyage. See the [music credits](https://voyage.pancarneiro.com/credits.html) for the compositions, source performances, editions and piano samples.
+
 ## Quiet Classics
 
 [Listen to the ten pieces in sequence](https://voyage.pancarneiro.com/?page=quiet-classics), from Schumann’s *Träumerei* to Schubert’s G-flat Impromptu. Each performance follows a published score from the [Mutopia Project](https://www.mutopiaproject.org/). See the [edition credits](public/CREDITS.md#quiet-classics) for source links and licenses.
 
 ## Choose your piano
 
-Interactive journeys start with **Intimate** unless you have a saved preference. Switch to **Classic** or **Concert** while the music plays. Try the opening of [Moonlight Sonata](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1) to hear how the strings decay. Your choice follows you from piece to piece on this device. Cinema films keep their original soundtracks.
+Interactive journeys start with **Intimate** unless you have a saved preference. Switch to **Classic** or **Concert** while the music plays. Try the opening of [Moonlight Sonata](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1) to hear how the strings decay. Your choice follows you from piece to piece on this device.
 
 ## Voyage Originals
 
@@ -58,7 +75,7 @@ Copy the address bar to share a piece, a film, or even [a search for Chopin](htt
 
 ## Run locally
 
-Install **Node.js 22.12+**, npm and [Git LFS](https://git-lfs.com/). The recordings and films add about 1.6 GB to the initial download.
+Install **Node.js 22.12+**, npm and [Git LFS](https://git-lfs.com/). The recordings and films add about 4 GB to the initial download.
 
 ```sh
 git lfs install
@@ -70,12 +87,13 @@ npm run dev
 
 Open [localhost:5187](http://127.0.0.1:5187/). If you cloned before installing Git LFS, run `git lfs pull` in the project folder.
 
-The React and TypeScript player uses the media clock to synchronize Canvas animation and the SVG keyboard. Vite loads each piece’s note timeline on demand. The production build is a static site and runs independently of the Mac app.
+The React and TypeScript player uses the media clock to synchronize Canvas animation and the SVG keyboard. Vite loads the original note timeline and any changes for the selected pianist on demand. Each performance has a six-channel FLAC for switching piano sounds and a stereo AAC fallback. The production build is a static site and runs independently of the Mac app.
 
 | Command | Purpose |
 | --- | --- |
 | `npm run build` | Type-check and build the site into `dist/` |
 | `npm run preview` | Preview the production build |
+| `npm run test:ensemble` | Check all 108 performances, pianist credits, queue changes and stereo fallback with the dev server running |
 | `npm run test:piano` | Check all three piano sounds across every journey in Chrome with the dev server running |
 | `npm test` | Test playback and navigation in Chrome with the dev server running |
 

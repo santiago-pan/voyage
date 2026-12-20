@@ -1,5 +1,9 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const catalog = JSON.parse(
+  await readFile(new URL("../src/catalog.json", import.meta.url)),
+);
 const browser = await chromium.launch({
   channel: "chrome",
   args: ["--mute-audio"],
@@ -49,7 +53,13 @@ try {
   await button("Close player").click();
   await page.getByRole("link", { name: "Search", exact: true }).click();
   await page.locator("input").fill("chopin");
-  assert.equal(await page.locator("article").count(), 3);
+  assert.deepEqual(
+    (await page.locator("article strong").allTextContents()).sort(),
+    catalog
+      .filter((item) => item.composer === "Frédéric Chopin")
+      .map((item) => item.title)
+      .sort(),
+  );
   await page.locator(".save").first().click();
   await page.getByRole("link", { name: "Saved", exact: true }).click();
   assert.equal(await page.locator("article").count(), 1);

@@ -26,6 +26,12 @@ import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import { pianoMixer, preferredSound, pianoSource, sounds } from "./pianoSound";
+import {
+  drawPianist,
+  performance,
+  recordingId,
+  type Pianist,
+} from "./ensemble";
 import catalog from "./catalog.json";
 import "./style.css";
 
@@ -90,7 +96,10 @@ function mediaURL(item: Item, score = false) {
     : "/?journey=" + item.id + (score ? "&mode=score" : "");
 }
 type PlayerHistory = { origin: string; queue: string[] };
-function readRoute() {
+function readRoute(
+  previous?: { playing: Item | null; pianist?: Pianist },
+  repeat = false,
+) {
   const params = new URLSearchParams(location.search);
   const playing =
     films.find((s) => filmSlugs[s.film!] === params.get("film")) ??
@@ -124,6 +133,10 @@ function readRoute() {
     ),
     query: browse.get("search") ?? "",
     playing,
+    pianist:
+      playing && !playing.film && (repeat || playing !== previous?.playing)
+        ? drawPianist(previous?.pianist)
+        : previous?.pianist,
     score: !playing?.film && params.get("mode") === "score",
     queue: playing && queue?.includes(playing) ? queue : pool,
     entry,
@@ -152,21 +165,26 @@ function App() {
     }, 1300);
     return () => clearTimeout(id);
   }, []);
-  const [route, setRoute] = useState(readRoute);
+  const [route, setRoute] = useState(() => readRoute());
   const { tab, index, query, playing, queue, score, entry } = route;
   const [saved, setSaved] = useState(loadSaved);
   const feature = featured[index];
   useEffect(() => {
-    const restore = () => setRoute(readRoute());
+    const restore = () => setRoute((previous) => readRoute(previous));
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
   }, []);
-  function navigate(url: string, replace = false, origin?: PlayerHistory) {
+  function navigate(
+    url: string,
+    replace = false,
+    origin?: PlayerHistory,
+    repeat = false,
+  ) {
     const state = origin ? { voyage: origin } : null;
     if (replace || location.pathname + location.search === url)
       history.replaceState(state, "", url);
     else history.pushState(state, "", url);
-    setRoute(readRoute());
+    setRoute(readRoute(route, repeat));
   }
   function go(i: number) {
     navigate(pageURL(i));
@@ -442,10 +460,13 @@ function App() {
       {playing && (
         <Player
           item={playing}
+          pianist={playing.film ? undefined : route.pianist}
           queue={queue}
           score={score}
           setScore={(value) => navigate(mediaURL(playing, value), true, entry)}
-          change={(item) => navigate(mediaURL(item, score), true, entry)}
+          change={(item) =>
+            navigate(mediaURL(item, score), true, entry, item === playing)
+          }
           close={closePlayer}
         />
       )}
@@ -454,6 +475,7 @@ function App() {
 }
 function Player({
   item,
+  pianist,
   queue,
   score,
   setScore,
@@ -461,6 +483,7 @@ function Player({
   close,
 }: {
   item: Item;
+  pianist?: Pianist;
   queue: Item[];
   score: boolean;
   setScore: (v: boolean) => void;
@@ -481,9 +504,10 @@ function Player({
     [full, setFull] = useState(false),
     [message, setMessage] = useState("");
   const [unavailable, setUnavailable] = useState<Set<string>>(() => new Set());
+  const recording = pianist ? recordingId(item.id, pianist) : item.id;
   const mixUrl =
-    !item.film && !unavailable.has(item.id)
-      ? pianoSource(item.id, mediaBase)
+    !item.film && !unavailable.has(recording)
+      ? pianoSource(recording, mediaBase)
       : undefined;
   const context = useRef<AudioContext | null>(null);
   const mixer = useRef<ReturnType<typeof pianoMixer> | null>(null);
@@ -502,7 +526,7 @@ function Player({
   const list = queue.filter((s) => !!s.film === !!item.film);
   function step(d: number) {
     const n = list.findIndex((s) => key(s) === key(item));
-    if (list.length === 1) {
+    if (list.length === 1 && item.film) {
       media.current!.currentTime = 0;
       resume();
     } else change(list[(n + d + list.length) % list.length]);
@@ -565,22 +589,26 @@ function Player({
     m.defaultPlaybackRate = speed;
     m.playbackRate = speed;
     resume();
-    if (!item.film)
-      Promise.all([import("./flight"), import(`./tracks/${item.id}.json`)])
+    if (pianist)
+      Promise.all([import("./flight"), performance(item.id, pianist)])
         .then(([{ flight }, timeline]) => {
-          if (!disposed)
-            engine.current = flight(root.current, m, timeline.default);
+          if (!disposed) engine.current = flight(root.current, m, timeline);
         })
         .catch(() => setMessage("Scene unavailable. Reload to try again."));
     return () => {
       disposed = true;
-      if (m !== media.current) m.pause();
+      // Release a detached player's pending range requests on rapid skips.
+      if (m !== media.current) {
+        m.pause();
+        m.removeAttribute("src");
+        m.load();
+      }
       mixer.current?.disconnect();
       mixer.current = null;
       engine.current?.dispose();
       engine.current = null;
     };
-  }, [item, mixUrl]);
+  }, [item, mixUrl, pianist]);
   useEffect(() => {
     engine.current?.mode();
   }, [score, focus]);
@@ -634,7 +662,7 @@ function Player({
     },
     onError: () => {
       // A missing mix should never prevent normal stereo playback.
-      if (mixUrl) setUnavailable((ids) => new Set(ids).add(item.id));
+      if (mixUrl) setUnavailable((ids) => new Set(ids).add(recording));
       else setMessage("This recording could not be loaded.");
     },
     onTimeUpdate: () => setTime(media.current?.currentTime || 0),
@@ -659,6 +687,14 @@ function Player({
           <span>
             {item.composer} · {item.scene}
           </span>
+          {pianist && (
+            <span
+              className="pianist"
+              title="The Voyage Ensemble · Virtual pianist"
+            >
+              Piano · {pianist.name}
+            </span>
+          )}
         </div>
         {!item.film && (
           <div className="modes">
@@ -693,10 +729,10 @@ function Player({
         ) : (
           <>
             <audio
-              key={mixUrl}
+              key={mixUrl ?? recording}
               crossOrigin={mixUrl ? "anonymous" : undefined}
               {...attrs}
-              src={mixUrl ?? mediaBase + "/audio/" + item.id + ".m4a"}
+              src={mixUrl ?? mediaBase + "/audio/" + recording + ".m4a"}
             />
             <canvas />
           </>

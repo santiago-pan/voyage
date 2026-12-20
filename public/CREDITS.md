@@ -1,5 +1,13 @@
 # Music credits
 
+## The Voyage Ensemble
+
+The Voyage Ensemble brings four fictional pianists to the interactive journeys.
+Adrian Vale represents the original programmed performances. Élodie Laurent,
+Luna Moretti and Viktor Solberg play variations in timing and touch created
+for Voyage. Each variation retains the source credit and license listed for
+its piece. Cinema uses the original film soundtracks.
+
 ## Classical editions
 
 The performances below use MIDI editions from the [Mutopia Project](https://www.mutopiaproject.org/). The table identifies the source editions and their licenses.
