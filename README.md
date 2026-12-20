@@ -7,7 +7,7 @@
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=originals">Originals</a>
     &nbsp; · &nbsp;
-    <a href="https://voyage.pancarneiro.com/?page=journeys">All 30 journeys</a>
+    <a href="https://voyage.pancarneiro.com/?page=journeys">All 31 journeys</a>
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=cinema">Cinema</a>
   </p>
@@ -27,7 +27,7 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 
 ## The Voyage Ensemble
 
-Each of the [30 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage shows the virtual pianist’s name below the composer. Select the pianist’s name to see a portrait and read their story. You can browse all four profiles while the music continues. Choose how you’d like to listen from any profile.
+Each of the [31 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage shows the virtual pianist’s name below the composer. Select the pianist’s name to see a portrait and read their story. You can browse all four profiles while the music continues. Choose how you’d like to listen from any profile.
 
 - **Surprise me** is the default. Voyage draws a different pianist for each new piece. Select it again to clear a favorite and hear another interpretation now.
 - **Play this piece** switches to the selected pianist at the same passage without changing your preference. If you’re paused, the new performance stays paused.
@@ -68,6 +68,12 @@ Interactive journeys start with **Intimate** unless you have a saved preference.
 | *B minor · 4:13* | *D major · 4:13* |
 | A slow waltz leaves the first beat empty and ends on an open fifth. | A melody rises over the rolling pulse of the left hand in 6/8. |
 
+| [![A sun sinking into a sea of starlight, its path broken into glitter](public/art/until-the-sun-touches-the-sea.webp)](https://voyage.pancarneiro.com/?journey=until-the-sun-touches-the-sea) |
+|:---:|
+| [**Until the Sun Touches the Sea**](https://voyage.pancarneiro.com/?journey=until-the-sun-touches-the-sea) |
+| *F-sharp minor · 5:21* |
+| A hook floats over a low pulse, falls away to still water and returns as the sun sets. |
+
 Copy the address bar to share a piece, a film, or even [a search for Chopin](https://voyage.pancarneiro.com/?search=Chopin). The link remembers the listening mode and starts at the beginning. Saved favorites stay in your browser.
 
 <details>
@@ -105,7 +111,7 @@ The React and TypeScript player uses the media clock to synchronize Canvas anima
 | --- | --- |
 | `npm run build` | Type-check and build the site into `dist/` |
 | `npm run preview` | Preview the production build |
-| `npm run test:ensemble` | Check all 120 performances, pianist credits, queue changes and stereo fallback with the dev server running |
+| `npm run test:ensemble` | Check all 124 performances, pianist credits, queue changes and stereo fallback with the dev server running |
 | `npm run test:piano` | Check all three piano sounds across every journey in Chrome with the dev server running |
 | `npm test` | Test playback and navigation in Chrome with the dev server running |
 

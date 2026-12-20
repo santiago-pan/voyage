@@ -398,5 +398,18 @@
       "#bc628b"
     ],
     "duration": 191.301333
+  },
+  {
+    "id": "until-the-sun-touches-the-sea",
+    "title": "Until the Sun Touches the Sea",
+    "composer": "Voyage Originals",
+    "scene": "Ember Tide",
+    "mood": "Warm and hypnotic",
+    "colors": [
+      "#ffbf73",
+      "#ff7d6b",
+      "#58c9d0"
+    ],
+    "duration": 320.85333
   }
 ]
