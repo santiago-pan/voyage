@@ -811,7 +811,7 @@ export function flight(R, audio, track) {
       g.restore();
     }
     targets = [];
-    const labels = [];
+    const labels = scoreVisible() ? [] : null;
     // Keep both trails and note highlights in the same camera projection.
     // The focus plane is reached on the audio onset, independent of flight speed.
     const strike = 3.65,
@@ -929,6 +929,7 @@ export function flight(R, audio, track) {
           }
         }
         if (
+          labels &&
           age > -0.92 &&
           age < 0.69 &&
           arr[i + 1]?.t !== m.t &&
@@ -970,11 +971,11 @@ export function flight(R, audio, track) {
   const nameOf = (p) =>
     ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"][p % 12] +
     (Math.floor(p / 12) - 1);
+  function scoreVisible() {
+    return R.classList.contains("reading") && !R.classList.contains("focus");
+  }
   function sheet() {
-    if (!w || !h) return;
-    const reading =
-      R.classList.contains("reading") && !R.classList.contains("focus");
-    if (!reading) return;
+    if (!w || !h || !scoreVisible()) return;
     let str =
       '<defs><linearGradient id="elivory" x2="0" y2="1"><stop stop-color="#c5bcae"/><stop offset=".09" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2dbcc"/></linearGradient><linearGradient id="elebony" x2="0" y2="1"><stop stop-color="#423a37"/><stop offset="1" stop-color="#090808"/></linearGradient></defs>';
     function txt(xx, y, v, c, size) {
