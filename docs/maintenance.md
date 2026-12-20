@@ -47,6 +47,8 @@ Links open at the beginning. The browser may require a Play gesture. Within a pl
 
 ## Social previews
 
+Each Cinema film has its own link preview: a title and line about the feeling of the film in `src/film-share.json`, a page under `dist/cinema/` built by `tools/share.mjs`, and a 1200 × 627 card at `public/share/film-<slug>.jpg`. The CloudFront function sends `?film=` links, earlier film links included, to those pages. A new film needs an entry in `src/film-share.json`; the build fails until it has one. To render its card, run the dev server and then `node tools/film-cards.mjs <slug>`, which draws it from the film's cover in `public/art`.
+
 The homepage uses `public/share/voyage.jpg`. Each journey needs a 1200 × 627 JPEG under `public/share/<id>.jpg`. To render a new card, run the dev server and then `node tools/cards.mjs <id>` with Chrome installed. Review the title and note positions at feed size before committing. Without an ID the script regenerates every song card. It leaves the homepage image alone.
 
 The build adds Open Graph and Twitter Card tags to the homepage and generates two static HTML files per journey in `dist/journeys`. The app and its asset URLs stay the same. CloudFront's `voyage-piano-journeys` viewer-request function selects the file for a recognized journey and mode before cache lookup. The browser keeps the original query string. Films and collections use the homepage card.

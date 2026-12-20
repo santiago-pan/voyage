@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { request } from "playwright";
+import { films, filmAliases } from "./films.mjs";
 const base = "https://voyage.pancarneiro.com/";
 const catalog = JSON.parse(await readFile("src/catalog.json", "utf8"));
 const client = await request.newContext({ userAgent: "LinkedInBot/1.0" });
@@ -24,9 +25,16 @@ try {
   const tasks = [
     ["", "index.html"],
     ["?page=quiet-classics", "index.html"],
-    ["?film=clair-de-lune-deep-sky", "index.html"],
     ["share/voyage.jpg", "share/voyage.jpg"],
   ];
+  for (const { slug } of films)
+    tasks.push(
+      ["?film=" + slug, "cinema/" + slug + ".html"],
+      ["share/film-" + slug + ".jpg", "share/film-" + slug + ".jpg"],
+    );
+  for (const [old, slug] of Object.entries(filmAliases))
+    tasks.push(["?film=" + old, "cinema/" + slug + ".html"]);
+  tasks.push(["?film=unknown", "index.html"]);
   for (const { id } of catalog)
     tasks.push(
       ["?journey=" + id, "journeys/" + id + ".html"],
