@@ -7,7 +7,7 @@
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=originals">Originals</a>
     &nbsp; · &nbsp;
-    <a href="https://voyage.pancarneiro.com/?page=journeys">All 27 journeys</a>
+    <a href="https://voyage.pancarneiro.com/?page=journeys">All 29 journeys</a>
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=cinema">Cinema</a>
   </p>
@@ -25,7 +25,7 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 
 ## The Voyage Ensemble
 
-Each of the [27 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage shows the virtual pianist’s name below the composer. Select the pianist’s name to see a portrait and read their story. You can browse all four profiles while the music continues. Choose how you’d like to listen from any profile.
+Each of the [29 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage shows the virtual pianist’s name below the composer. Select the pianist’s name to see a portrait and read their story. You can browse all four profiles while the music continues. Choose how you’d like to listen from any profile.
 
 - **Surprise me** is the default. Voyage draws a different pianist for each new piece. Select it again to clear a favorite and hear another interpretation now.
 - **Play this piece** switches to the selected pianist at the same passage without changing your preference. If you’re paused, the new performance stays paused.
@@ -59,6 +59,12 @@ Interactive journeys start with **Intimate** unless you have a saved preference.
 | [**The Distance Between Stars**](https://voyage.pancarneiro.com/?journey=distance-between-stars) | [**Perihelion**](https://voyage.pancarneiro.com/?journey=perihelion) | [**The Light You Left On**](https://voyage.pancarneiro.com/?journey=the-light-you-left-on) |
 | *D minor · 5:01* | *E-flat Lydian · 4:50* | *A-flat major · 4:27* |
 | A three-note call returns as a galaxy comes into view. | A comet gathers speed as it approaches the sun. | A lullaby falls quiet, then finds its way home. |
+
+| [![A silver crescent in a rose-colored glow](public/art/the-shape-of-absence.webp)](https://voyage.pancarneiro.com/?journey=the-shape-of-absence) | [![A river of starlight flowing toward the sun](public/art/where-the-river-meets-the-sky.webp)](https://voyage.pancarneiro.com/?journey=where-the-river-meets-the-sky) |
+|:---:|:---:|
+| [**The Shape of Absence**](https://voyage.pancarneiro.com/?journey=the-shape-of-absence) | [**Where the River Meets the Sky**](https://voyage.pancarneiro.com/?journey=where-the-river-meets-the-sky) |
+| *B minor · 4:13* | *D major · 4:13* |
+| A slow waltz leaves the first beat empty and ends on an open fifth. | A melody rises over the rolling pulse of the left hand in 6/8. |
 
 Copy the address bar to share a piece, a film, or even [a search for Chopin](https://voyage.pancarneiro.com/?search=Chopin). The link remembers the listening mode and starts at the beginning. Saved favorites stay in your browser.
 
@@ -97,7 +103,7 @@ The React and TypeScript player uses the media clock to synchronize Canvas anima
 | --- | --- |
 | `npm run build` | Type-check and build the site into `dist/` |
 | `npm run preview` | Preview the production build |
-| `npm run test:ensemble` | Check all 108 performances, pianist credits, queue changes and stereo fallback with the dev server running |
+| `npm run test:ensemble` | Check all 116 performances, pianist credits, queue changes and stereo fallback with the dev server running |
 | `npm run test:piano` | Check all three piano sounds across every journey in Chrome with the dev server running |
 | `npm test` | Test playback and navigation in Chrome with the dev server running |
 

@@ -14,7 +14,7 @@ try {
   const url = process.env.VOYAGE_URL || "http://127.0.0.1:5187/";
   await page.goto(url + "?page=originals");
   await page.locator(".card").first().waitFor();
-  assert.equal(await page.locator(".card").count(), 3);
+  assert.equal(await page.locator(".card").count(), 5);
   await page.waitForFunction(() =>
     [...document.images].every((i) => i.naturalWidth),
   );
@@ -22,6 +22,8 @@ try {
   for (const [id, t] of [
     ["perihelion", 145],
     ["the-light-you-left-on", 127],
+    ["the-shape-of-absence", 99],
+    ["where-the-river-meets-the-sky", 150],
   ]) {
     await page.locator('a.card[href*="' + id + '"]').click();
     await page.waitForFunction(

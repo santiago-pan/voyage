@@ -359,5 +359,31 @@
     ],
     "duration": 355.7547,
     "collection": "quiet-classics"
+  },
+  {
+    "id": "the-shape-of-absence",
+    "title": "The Shape of Absence",
+    "composer": "Voyage Originals",
+    "scene": "Quiet Crescent",
+    "mood": "Bittersweet",
+    "colors": [
+      "#dccaff",
+      "#86b2de",
+      "#efa4ac"
+    ],
+    "duration": 252.52267
+  },
+  {
+    "id": "where-the-river-meets-the-sky",
+    "title": "Where the River Meets the Sky",
+    "composer": "Voyage Originals",
+    "scene": "Sunlit Current",
+    "mood": "Bright and flowing",
+    "colors": [
+      "#8befdc",
+      "#ffc67e",
+      "#7cbeff"
+    ],
+    "duration": 252.66133
   }
 ]

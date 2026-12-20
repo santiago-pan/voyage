@@ -770,7 +770,7 @@ input[type="range"] {
     padding: 4px;
   }
   .now b {
-    font-size: 21px;
+    font-size: clamp(16px, 7vw - 6px, 21px);
   }
   .now span {
     font-size: 12px;

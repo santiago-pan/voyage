@@ -70,3 +70,19 @@ Original composition and programmed performance created with OpenAI Codex for Vo
 Performed with Grand Piano's concert hall instrument model and matched to -23 LUFS.
 Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
 https://creativecommons.org/licenses/by/3.0/
+
+### The Shape of Absence
+
+Voyage Originals, No. 4 · Solo piano in B minor, 3/4
+Original composition and programmed performance created with OpenAI Codex for Voyage.
+Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
+https://creativecommons.org/licenses/by/3.0/
+The samples were retuned, mixed, reverberated and encoded for this recording.
+
+### Where the River Meets the Sky
+
+Voyage Originals, No. 5 · Solo piano in D major, 6/8
+Original composition and programmed performance created with OpenAI Codex for Voyage.
+Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
+https://creativecommons.org/licenses/by/3.0/
+The samples were retuned, mixed, reverberated and encoded for this recording.
