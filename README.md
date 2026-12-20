@@ -21,7 +21,7 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 
 - **Immerse** · [Drift through Debussy’s *Clair de Lune*](https://voyage.pancarneiro.com/?journey=clair-de-lune). The camera follows the music. Press **H** to let the controls disappear.
 - **Score** · [Follow the opening of Beethoven’s *Moonlight Sonata*](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1&mode=score). Watch the triplets on the keyboard while the low notes stay lit beneath them.
-- **Cinema** · [Watch *Clair de Lune* under the Milky Way](https://voyage.pancarneiro.com/?film=clair-de-lune-milky-way). Five full-length 1080p films are ready for a big screen. Turn on continuous playback to let one flow into the next.
+- **Cinema** · [Watch *Clair de Lune* under the Milky Way](https://voyage.pancarneiro.com/?film=clair-de-lune-milky-way). Six full-length 1080p films are ready for a big screen. Turn on continuous playback to let one flow into the next.
 
 [Play *Ground in C minor*](https://voyage.pancarneiro.com/?journey=ground-in-c-minor) with any member of the ensemble, or [watch *Eclipse*](https://voyage.pancarneiro.com/?film=ground-in-c-minor-eclipse) with the original piano recording. Each return of the bass carries the light farther around the planet.
 
@@ -72,7 +72,7 @@ Interactive journeys start with **Intimate** unless you have a saved preference.
 |:---:|:---:|
 | [**Until the Sun Touches the Sea**](https://voyage.pancarneiro.com/?journey=until-the-sun-touches-the-sea) | [**The Space Between Heartbeats**](https://voyage.pancarneiro.com/?journey=the-space-between-heartbeats) |
 | *F-sharp minor · 5:21* | *E minor · 3:44* |
-| A hook floats over a low pulse, falls away to still water and returns as the sun sets. | The solo piano theme returns with bass and synths in [*Daybreak Passage*](https://voyage.pancarneiro.com/?film=daybreak-passage). |
+| A hook floats over a low pulse and returns as the sun sets. [*Ring Pass*](https://voyage.pancarneiro.com/?film=until-the-sun-touches-the-sea-ring-pass) flies it low over a planet’s icy rings. | The solo piano theme returns with bass and synths in [*Daybreak Passage*](https://voyage.pancarneiro.com/?film=daybreak-passage). |
 
 Copy the address bar to share a piece, a film, or even [a search for Chopin](https://voyage.pancarneiro.com/?search=Chopin). The link remembers the listening mode and starts at the beginning. Saved favorites stay in your browser.
 

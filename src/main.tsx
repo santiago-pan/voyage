@@ -54,6 +54,9 @@ const journeys: Item[] = [
   ...quietClassics,
   ...originals,
 ];
+const sunset = originals.find(
+  (s) => s.id === "until-the-sun-touches-the-sea",
+)!;
 const heartbeats = originals.find(
   (s) => s.id === "the-space-between-heartbeats",
 )!;
@@ -68,6 +71,7 @@ const films: Item[] = [
     film: "daybreak-passage",
     mix: "Electronic mix",
   },
+  { ...sunset, scene: "Ring Pass", film: "ring-pass" },
 ];
 const featured = [original, journeys[0], journeys[1]];
 const key = (s: Item) => s.film || s.id;
@@ -105,6 +109,7 @@ const filmSlugs: Record<string, string> = {
   milky: "clair-de-lune-milky-way",
   eclipse: "ground-in-c-minor-eclipse",
   "daybreak-passage": "daybreak-passage",
+  "ring-pass": "until-the-sun-touches-the-sea-ring-pass",
 };
 function pageURL(tab: number, query = "", index = 0) {
   if (tab === 5) return "/?" + new URLSearchParams({ search: query });

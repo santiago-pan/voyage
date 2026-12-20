@@ -93,11 +93,12 @@ Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
 https://creativecommons.org/licenses/by/3.0/
 The samples were retuned, mixed, reverberated and encoded for this recording.
 
-### Until the Sun Touches the Sea
+### Until the Sun Touches the Sea · Ring Pass
 
 Voyage Originals, No. 6 · Solo piano in F-sharp minor, 4/4
 Original composition and programmed performance created with Claude (Anthropic) for Voyage.
 Written in homage to the Balearic sunset music of Café del Mar. It quotes no melody or recording.
+Ring Pass, a low flight over the icy rings of an imagined giant planet, uses the original performance. Scene, camera and lighting were designed and programmed with Claude (Anthropic) for Voyage.
 Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
 https://creativecommons.org/licenses/by/3.0/
 The samples were retuned, mixed, reverberated and encoded for this recording.
