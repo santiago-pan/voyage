@@ -568,6 +568,13 @@ input[type="range"] {
   height: 5px;
   min-width: 0;
 }
+.track time {
+  flex: 0 0 3em;
+  white-space: nowrap;
+}
+.track time:last-child {
+  text-align: right;
+}
 .track input {
   flex: 1;
 }
