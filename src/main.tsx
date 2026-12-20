@@ -44,8 +44,13 @@ const mediaBase = (import.meta.env.VITE_MEDIA_BASE || "").replace(/\/$/, "");
 const originals = catalog.filter((s) => s.composer === "Voyage Originals");
 const original = originals[0];
 const quietClassics = catalog.filter((s) => s.collection === "quiet-classics");
+const ground = catalog.find((s) => s.id === "ground-in-c-minor")!;
 const journeys: Item[] = [
-  ...[1, 2, 0, 3, 4, 10, 7, 8, 5, 6, 13, 11, 12, 9].map((i) => catalog[i]),
+  catalog[1],
+  catalog[2],
+  catalog[0],
+  ground,
+  ...[3, 4, 10, 7, 8, 5, 6, 13, 11, 12, 9].map((i) => catalog[i]),
   ...quietClassics,
   ...originals,
 ];
@@ -53,6 +58,7 @@ const films: Item[] = [
   { ...catalog[1], scene: "Planetary", film: "planet" },
   { ...catalog[2], scene: "Deep Sky", film: "deep" },
   { ...catalog[2], scene: "Milky Way", film: "milky" },
+  { ...ground, scene: "Eclipse", film: "eclipse" },
 ];
 const featured = [original, journeys[0], journeys[1]];
 const key = (s: Item) => s.film || s.id;
@@ -88,6 +94,7 @@ const filmSlugs: Record<string, string> = {
   planet: "moonlight-sonata-planetary",
   deep: "clair-de-lune-deep-sky",
   milky: "clair-de-lune-milky-way",
+  eclipse: "ground-in-c-minor-eclipse",
 };
 function pageURL(tab: number, query = "", index = 0) {
   if (tab === 5) return "/?" + new URLSearchParams({ search: query });

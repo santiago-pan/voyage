@@ -38,7 +38,7 @@ With Google Chrome installed, `VOYAGE_URL=https://voyage.pancarneiro.com/ node t
 Use the address bar to share the current view, or copy a card link from its context menu. All routes use the site root with a query string, so direct loads use the same static HTML entry point on S3 and CloudFront.
 
 - `/?journey=moonlight-sonata-1` opens Immerse. Append `&mode=score` for the keyboard.
-- `/?film=moonlight-sonata-planetary`, `/?film=clair-de-lune-deep-sky` and `/?film=clair-de-lune-milky-way` open the films.
+- `/?film=moonlight-sonata-planetary`, `/?film=clair-de-lune-deep-sky`, `/?film=clair-de-lune-milky-way` and `/?film=ground-in-c-minor-eclipse` open the films.
 - `/?page=quiet-classics` opens the ten-piece collection. Its queue follows catalogue order.
 - `/?page=originals`, `/?page=journeys`, `/?page=cinema` and `/?page=saved` open the collections. Saved always shows the receiving browser's own list.
 - `/?search=Chopin` restores a search. `/?featured=clair-de-lune` selects a featured slide.

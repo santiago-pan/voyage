@@ -8,6 +8,12 @@ Luna Moretti and Viktor Solberg play variations in timing and touch created
 for Voyage. Each variation retains the source credit and license listed for
 its piece. Cinema uses the original film soundtracks.
 
+## Ground in C minor · Eclipse
+
+Ground in C minor, ZD 221 (ZT 681), is traditionally attributed to Henry Purcell and also attributed to William Croft. Voyage transcribed the public-domain 1895 Novello edition of The Works of Henry Purcell, vol. VI, pp. 51–52, edited by William Barclay Squire and Edward John Hopkins. [IMSLP #816736](https://imslp.org/wiki/Ground_in_C_minor,_ZD_221_(Purcell,_Henry))
+
+The solo piano realization and programmed performance were created with OpenAI Codex for Voyage. Eclipse uses the original performance with Voyage’s synchronized visuals. Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0, retuned, mixed, reverberated and encoded for Voyage. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
 ## Classical editions
 
 The performances below use MIDI editions from the [Mutopia Project](https://www.mutopiaproject.org/). The table identifies the source editions and their licenses.

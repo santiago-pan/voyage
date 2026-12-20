@@ -56,7 +56,8 @@ try {
   await link("Cinema").click();
   await page.waitForURL(/page=cinema/);
   const movies = await hrefs();
-  assert.equal(new Set(movies).size, 3);
+  assert.equal(new Set(movies).size, 4);
+  assert(movies.includes(base + "?film=ground-in-c-minor-eclipse"));
   for (const target of [...movies, score]) {
     await page.goto(target);
     await dialog.waitFor();

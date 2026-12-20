@@ -385,5 +385,18 @@
       "#7cbeff"
     ],
     "duration": 252.66133
+  },
+  {
+    "id": "ground-in-c-minor",
+    "title": "Ground in C minor, ZD 221",
+    "composer": "Henry Purcell (attributed)",
+    "scene": "Umbra",
+    "mood": "Reflective",
+    "colors": [
+      "#ffda9d",
+      "#3666b0",
+      "#bc628b"
+    ],
+    "duration": 191.301333
   }
 ]

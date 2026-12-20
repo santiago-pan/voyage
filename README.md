@@ -7,7 +7,7 @@
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=originals">Originals</a>
     &nbsp; · &nbsp;
-    <a href="https://voyage.pancarneiro.com/?page=journeys">All 29 journeys</a>
+    <a href="https://voyage.pancarneiro.com/?page=journeys">All 30 journeys</a>
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=cinema">Cinema</a>
   </p>
@@ -21,11 +21,13 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 
 - **Immerse** · [Drift through Debussy’s *Clair de Lune*](https://voyage.pancarneiro.com/?journey=clair-de-lune). The camera follows the music. Press **H** to let the controls disappear.
 - **Score** · [Follow the opening of Beethoven’s *Moonlight Sonata*](https://voyage.pancarneiro.com/?journey=moonlight-sonata-1&mode=score). Watch the triplets on the keyboard while the low notes stay lit beneath them.
-- **Cinema** · [Watch *Clair de Lune* under the Milky Way](https://voyage.pancarneiro.com/?film=clair-de-lune-milky-way). Three full-length 1080p films are ready for a big screen. Turn on continuous playback to let one flow into the next.
+- **Cinema** · [Watch *Clair de Lune* under the Milky Way](https://voyage.pancarneiro.com/?film=clair-de-lune-milky-way). Four full-length 1080p films are ready for a big screen. Turn on continuous playback to let one flow into the next.
+
+[Play *Ground in C minor*](https://voyage.pancarneiro.com/?journey=ground-in-c-minor) with any member of the ensemble, or [watch *Eclipse*](https://voyage.pancarneiro.com/?film=ground-in-c-minor-eclipse) with the original piano recording. Each return of the bass carries the light farther around the planet.
 
 ## The Voyage Ensemble
 
-Each of the [29 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage shows the virtual pianist’s name below the composer. Select the pianist’s name to see a portrait and read their story. You can browse all four profiles while the music continues. Choose how you’d like to listen from any profile.
+Each of the [30 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage shows the virtual pianist’s name below the composer. Select the pianist’s name to see a portrait and read their story. You can browse all four profiles while the music continues. Choose how you’d like to listen from any profile.
 
 - **Surprise me** is the default. Voyage draws a different pianist for each new piece. Select it again to clear a favorite and hear another interpretation now.
 - **Play this piece** switches to the selected pianist at the same passage without changing your preference. If you’re paused, the new performance stays paused.
@@ -103,7 +105,7 @@ The React and TypeScript player uses the media clock to synchronize Canvas anima
 | --- | --- |
 | `npm run build` | Type-check and build the site into `dist/` |
 | `npm run preview` | Preview the production build |
-| `npm run test:ensemble` | Check all 116 performances, pianist credits, queue changes and stereo fallback with the dev server running |
+| `npm run test:ensemble` | Check all 120 performances, pianist credits, queue changes and stereo fallback with the dev server running |
 | `npm run test:piano` | Check all three piano sounds across every journey in Chrome with the dev server running |
 | `npm test` | Test playback and navigation in Chrome with the dev server running |
 

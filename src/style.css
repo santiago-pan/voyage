@@ -304,8 +304,10 @@ h2 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 36px 20px;
 }
-.grid.films {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 1150px) {
+  .grid.films {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .grid.row {
   display: flex;
@@ -356,7 +358,8 @@ article {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.card[data-collection="quiet-classics"] strong {
+.card[data-collection="quiet-classics"] strong,
+.card[href*="journey=ground-in-c-minor"] strong {
   white-space: normal;
   text-wrap: balance;
 }
