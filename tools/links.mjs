@@ -56,9 +56,10 @@ try {
   await link("Cinema").click();
   await page.waitForURL(/page=cinema/);
   const movies = await hrefs();
-  assert.equal(new Set(movies).size, 6);
+  assert.equal(new Set(movies).size, 7);
   assert(movies.includes(base + "?film=daybreak-passage"));
   assert(movies.includes(base + "?film=until-the-sun-touches-the-sea-ring-pass"));
+  assert(movies.includes(base + "?film=until-the-sun-touches-the-sea-ring-pass-ii"));
   assert(movies.includes(base + "?film=ground-in-c-minor-eclipse"));
   for (const target of [...movies, score]) {
     await page.goto(target);
@@ -77,6 +78,11 @@ try {
       assert.equal(await page.locator(".pianist").count(), 0);
       const src = await page.locator("video").getAttribute("src");
       assert(src.endsWith("/films/ring-pass.mp4"));
+    }
+    if (target.endsWith("?film=until-the-sun-touches-the-sea-ring-pass-ii")) {
+      assert.equal(await page.locator(".pianist").count(), 0);
+      const src = await page.locator("video").getAttribute("src");
+      assert(src.endsWith("/films/ring-pass-ii.mp4"));
     }
     assert.equal(page.url(), target);
     await button("Close player").click();

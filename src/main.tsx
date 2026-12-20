@@ -72,6 +72,7 @@ const films: Item[] = [
     mix: "Electronic mix",
   },
   { ...sunset, scene: "Ring Pass", film: "ring-pass" },
+  { ...sunset, scene: "Ring Pass II", film: "ring-pass-ii" },
 ];
 const featured = [original, journeys[0], journeys[1]];
 const key = (s: Item) => s.film || s.id;
@@ -110,6 +111,7 @@ const filmSlugs: Record<string, string> = {
   eclipse: "ground-in-c-minor-eclipse",
   "daybreak-passage": "daybreak-passage",
   "ring-pass": "until-the-sun-touches-the-sea-ring-pass",
+  "ring-pass-ii": "until-the-sun-touches-the-sea-ring-pass-ii",
 };
 function pageURL(tab: number, query = "", index = 0) {
   if (tab === 5) return "/?" + new URLSearchParams({ search: query });
