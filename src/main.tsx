@@ -71,8 +71,7 @@ const films: Item[] = [
     film: "daybreak-passage",
     mix: "Electronic mix",
   },
-  { ...sunset, scene: "Ring Pass", film: "ring-pass" },
-  { ...sunset, scene: "Ring Pass II", film: "ring-pass-ii" },
+  { ...sunset, scene: "Ring Pass", film: "ring-pass-ii" },
 ];
 const featured = [original, journeys[0], journeys[1]];
 const key = (s: Item) => s.film || s.id;
@@ -110,8 +109,12 @@ const filmSlugs: Record<string, string> = {
   milky: "clair-de-lune-milky-way",
   eclipse: "ground-in-c-minor-eclipse",
   "daybreak-passage": "daybreak-passage",
-  "ring-pass": "until-the-sun-touches-the-sea-ring-pass",
-  "ring-pass-ii": "until-the-sun-touches-the-sea-ring-pass-ii",
+  "ring-pass-ii": "until-the-sun-touches-the-sea-ring-pass",
+};
+// Earlier film links that now open another film.
+const filmAliases: Record<string, string> = {
+  "until-the-sun-touches-the-sea-ring-pass-ii":
+    "until-the-sun-touches-the-sea-ring-pass",
 };
 function pageURL(tab: number, query = "", index = 0) {
   if (tab === 5) return "/?" + new URLSearchParams({ search: query });
@@ -131,7 +134,10 @@ function readRoute(
   const favorite = previous ? previous.favorite : loadFavorite();
   const params = new URLSearchParams(location.search);
   const playing =
-    films.find((s) => filmSlugs[s.film!] === params.get("film")) ??
+    films.find((s) => {
+      const film = params.get("film") ?? "";
+      return filmSlugs[s.film!] === (filmAliases[film] ?? film);
+    }) ??
     journeys.find((s) => s.id === params.get("journey")) ??
     null;
   // Keep the collection and queue local to this history entry. Shared links

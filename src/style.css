@@ -304,7 +304,7 @@ h2 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 36px 20px;
 }
-@media (min-width: 981px) and (max-width: 1239px) {
+@media (min-width: 981px) {
   .grid.films {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

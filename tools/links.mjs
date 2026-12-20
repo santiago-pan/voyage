@@ -56,10 +56,9 @@ try {
   await link("Cinema").click();
   await page.waitForURL(/page=cinema/);
   const movies = await hrefs();
-  assert.equal(new Set(movies).size, 7);
+  assert.equal(new Set(movies).size, 6);
   assert(movies.includes(base + "?film=daybreak-passage"));
   assert(movies.includes(base + "?film=until-the-sun-touches-the-sea-ring-pass"));
-  assert(movies.includes(base + "?film=until-the-sun-touches-the-sea-ring-pass-ii"));
   assert(movies.includes(base + "?film=ground-in-c-minor-eclipse"));
   for (const target of [...movies, score]) {
     await page.goto(target);
@@ -75,11 +74,7 @@ try {
       assert(src.endsWith("/films/daybreak-passage.mp4"));
     }
     if (target.endsWith("?film=until-the-sun-touches-the-sea-ring-pass")) {
-      assert.equal(await page.locator(".pianist").count(), 0);
-      const src = await page.locator("video").getAttribute("src");
-      assert(src.endsWith("/films/ring-pass.mp4"));
-    }
-    if (target.endsWith("?film=until-the-sun-touches-the-sea-ring-pass-ii")) {
+      assert.match(await page.locator(".now").innerText(), /Ring Pass/);
       assert.equal(await page.locator(".pianist").count(), 0);
       const src = await page.locator("video").getAttribute("src");
       assert(src.endsWith("/films/ring-pass-ii.mp4"));
@@ -89,6 +84,15 @@ try {
     await dialog.waitFor({ state: "hidden" });
     assert.equal(path(), target === score ? "?page=journeys" : "?page=cinema");
   }
+  // The earlier Ring Pass II link opens Ring Pass.
+  await page.goto(base + "?film=until-the-sun-touches-the-sea-ring-pass-ii");
+  await dialog.waitFor();
+  assert.match(await page.locator(".now").innerText(), /Ring Pass/);
+  assert(
+    (await page.locator("video").getAttribute("src")).endsWith(
+      "/films/ring-pass-ii.mp4",
+    ),
+  );
   await page.goto(base + "?page=quiet-classics");
   await page.locator(".card").first().waitFor();
   const quiet = await hrefs();
