@@ -12,6 +12,21 @@ Each file in `public/piano` is a six-channel FLAC with three synchronized stereo
 
 Run `npm run test:piano` against the local dev server or set `VOYAGE_URL` to the deployed site root with a trailing slash. The test visits every interactive piece and checks that switching sounds keeps playback running.
 
+## Playback on a locked phone
+
+Phones stop a page soon after its music stops, so the next journey has to be ready before the current one ends.
+
+- The player draws the next pianist early and loads that recording during the last 30 seconds. The same audio element becomes the next player. Chrome on Android drops background playback after 500 ms without a playing track.
+- Safari, and every browser on iOS, only plays an element that a tap has started. There the player keeps one element and changes its source.
+- `navigator.audioSession.type` is `playback` while the player is open, so iOS keeps the audio context running on lock. iOS 17.2 interrupts it anyway, and the player resumes it at once.
+- iOS 17.2 sends `ended` about half a minute late for the six-channel recordings. The player moves on when the clock stops at the end.
+- An element that was paused during an interruption stays silent afterwards. Play replaces it and keeps the place.
+- Media Session handles the lock screen's title, play, pause, seek and track buttons. Its play action also resumes the audio context.
+- A start refused while the phone was locked is retried when the page is visible again. Play reloads a recording whose connection was lost.
+- iOS pauses films when the screen locks and continues them on unlock.
+
+`node tools/background.mjs` checks this logic in desktop Chrome, which cannot lock a screen. After changing it, also lock the iOS Simulator during a journey, and try an iPhone and an Android phone.
+
 ## Maintenance
 
 - `src/catalog.json` holds the browsing metadata. Each score has a matching file under `src/tracks`, loaded on demand, and a recording in `public/audio`. Keep routeIndex stable to preserve the camera path.

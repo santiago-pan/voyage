@@ -38,6 +38,7 @@ try {
     assert.equal(await page.locator(".card").count(), count);
     await page.locator(".card").first().click();
     if (tag === "audio") await button("Score").click();
+    // The first element is playing. A second one may be loading the next track.
     const seen = new Set();
     for (let n = 0; n < count; n++) {
       await page.waitForFunction(
@@ -55,20 +56,28 @@ try {
         },
         [tag, [...seen]],
       );
-      const src = await page.locator(tag).evaluate((m) => m.src);
+      const src = await page
+        .locator(tag)
+        .first()
+        .evaluate((m) => m.src);
       seen.add(src);
       await page
         .locator(tag)
+        .first()
         .evaluate((m) => (m.currentTime = m.duration * 0.48));
       await page.waitForTimeout(240);
       console.log(
         src.split("/").pop(),
-        await page.locator(tag).evaluate((m) => Math.round(m.currentTime)),
+        await page
+          .locator(tag)
+          .first()
+          .evaluate((m) => Math.round(m.currentTime)),
         await page.locator("[role=status]").count(),
       );
       if (n === 0) {
         await page
           .locator(tag)
+          .first()
           .evaluate((m) => (m.currentTime = m.duration - 0.15));
         await page.waitForTimeout(470);
       } else if (n < count - 1) await button("Next").click();

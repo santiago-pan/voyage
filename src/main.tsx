@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
 import type React from "react";
 import {
   Play,
@@ -73,6 +74,12 @@ const films: Item[] = [
   },
   { ...sunset, scene: "The Shoreless Sea", film: "the-shoreless-sea" },
 ];
+// Long enough to buffer the next recording on a slow phone connection.
+const preloadSeconds = 30;
+// Safari, and every browser on iOS, lets an element play without a tap only once
+// a tap has started it. There the player keeps one element for the whole queue.
+const oneElement =
+  "webkitShowPlaybackTargetPicker" in HTMLMediaElement.prototype;
 const featured = [original, journeys[0], journeys[1]];
 const key = (s: Item) => s.film || s.id;
 const image = (s: Item) =>
@@ -130,6 +137,7 @@ type PlayerHistory = { origin: string; queue: string[] };
 function readRoute(
   previous?: { playing: Item | null; pianist?: Pianist; favorite?: Pianist },
   repeat = false,
+  pianist?: Pianist,
 ) {
   const favorite = previous ? previous.favorite : loadFavorite();
   const params = new URLSearchParams(location.search);
@@ -171,7 +179,7 @@ function readRoute(
     favorite,
     pianist:
       playing && !playing.film && (repeat || playing !== previous?.playing)
-        ? (favorite ?? drawPianist(previous?.pianist))
+        ? (favorite ?? pianist ?? drawPianist(previous?.pianist))
         : previous?.pianist,
     score: !playing?.film && params.get("mode") === "score",
     queue: playing && queue?.includes(playing) ? queue : pool,
@@ -215,12 +223,13 @@ function App() {
     replace = false,
     origin?: PlayerHistory,
     repeat = false,
+    pianist?: Pianist,
   ) {
     const state = origin ? { voyage: origin } : null;
     if (replace || location.pathname + location.search === url)
       history.replaceState(state, "", url);
     else history.pushState(state, "", url);
-    setRoute(readRoute(route, repeat));
+    setRoute(readRoute(route, repeat, pianist));
   }
   function go(i: number) {
     navigate(pageURL(i));
@@ -508,8 +517,14 @@ function App() {
           queue={queue}
           score={score}
           setScore={(value) => navigate(mediaURL(playing, value), true, entry)}
-          change={(item) =>
-            navigate(mediaURL(item, score), true, entry, item === playing)
+          change={(item, pianist) =>
+            navigate(
+              mediaURL(item, score),
+              true,
+              entry,
+              item === playing,
+              pianist,
+            )
           }
           close={closePlayer}
         />
@@ -535,7 +550,7 @@ function Player({
   queue: Item[];
   score: boolean;
   setScore: (v: boolean) => void;
-  change: (s: Item) => void;
+  change: (s: Item, pianist?: Pianist) => void;
   close: () => void;
 }) {
   const root = useRef<HTMLDivElement>(null),
@@ -565,12 +580,25 @@ function Player({
     item: Item;
     to: Pianist;
     favorite?: Pianist;
+    id: number;
   }>();
   const [feedback, setFeedback] = useState("");
   const pending = request?.item === item ? request : undefined;
   const incoming = useRef<HTMLAudioElement>(null);
   const incomingMixer = useRef<typeof mixer.current>(null);
   const level = useRef(volume);
+  // Where playback was asked to begin, until it is under way.
+  const starting = useRef<number | null>(null);
+  // Names the shared element. A new name replaces it, resuming take from at.
+  const [seat, setSeat] = useState<{
+    name: string;
+    take?: string;
+    at?: number;
+  }>({ name: "player" });
+  // Safari's element stays silent after an interruption that met it paused.
+  const worn = useRef(false);
+  // When the current recording last made progress loading or playing.
+  const received = useRef(0);
   const prepared = useRef<{
     elapsed: number;
     node: HTMLAudioElement;
@@ -581,6 +609,12 @@ function Player({
     nextId && !unavailable.has(nextId)
       ? pianoSource(nextId, mediaBase)
       : undefined;
+
+  const seatKey = (name: string, mix?: string) => name + (mix ? "" : " stereo");
+  const incomingSeat = "pianist " + pending?.id;
+  const incomingKey = oneElement
+    ? seatKey(incomingSeat, nextMix)
+    : (nextMix ?? nextId);
 
   function commitChoice(to: Pianist, preference?: Pianist) {
     const stored = preference === favorite || saveFavorite(preference);
@@ -593,7 +627,7 @@ function Player({
   function choosePianist(to: Pianist, preference?: Pianist) {
     setFeedback("");
     if (to === pianist) commitChoice(to, preference);
-    else setRequest({ item, to, favorite: preference });
+    else setRequest({ item, to, favorite: preference, id: Date.now() });
   }
 
   function chooseSound(i: number) {
@@ -608,18 +642,97 @@ function Player({
     [],
   );
   const list = queue.filter((s) => !!s.film === !!item.film);
+  const n = list.findIndex((s) => key(s) === key(item));
+  const replay =
+    list.length === 1 && !!(item.film || (favorite && favorite === pianist));
+  // Draw the next pianist early so the right recording can be loaded in advance.
+  const following = list[(n + 1) % list.length];
+  const nextPianist = useMemo(
+    () => (pianist ? (favorite ?? drawPianist(pianist)) : undefined),
+    [item, pianist, favorite],
+  );
+  // Elsewhere each recording has its own element, so the next can load early.
+  const take = mixUrl ?? recording;
+  const playerKey = oneElement ? seatKey(seat.name, mixUrl) : take;
+  const upcoming = useRef<HTMLAudioElement>(null);
+  const upcomingId =
+    !oneElement &&
+    continuous &&
+    !replay &&
+    !pending &&
+    nextPianist &&
+    duration - time < preloadSeconds
+      ? recordingId(following.id, nextPianist)
+      : undefined;
+  const upcomingMix =
+    upcomingId && !unavailable.has(upcomingId)
+      ? pianoSource(upcomingId, mediaBase)
+      : undefined;
   function step(d: number) {
-    const n = list.findIndex((s) => key(s) === key(item));
-    if (
-      list.length === 1 &&
-      (item.film || (favorite && favorite === pianist))
-    ) {
+    if (replay) {
       media.current!.currentTime = 0;
       resume();
-    } else change(list[(n + d + list.length) % list.length]);
+      return;
+    }
+    // Commit the new track before the ended event or lock screen action returns.
+    // Phones may refuse playback, or stop the page, moments after the music does.
+    flushSync(() => {
+      setTime(0);
+      change(
+        list[(n + d + list.length) % list.length],
+        d > 0 ? nextPianist : undefined,
+      );
+    });
+  }
+  // A phone can silence the audio context while the media element plays on.
+  function silent() {
+    const m = media.current;
+    return (
+      !m ||
+      m.paused ||
+      !!m.error ||
+      (!!mixer.current && context.current?.state !== "running")
+    );
+  }
+  function sync() {
+    setPaused(silent());
+  }
+  function audioContext() {
+    if (!context.current) {
+      const ctx = new AudioContext();
+      ctx.onstatechange = () => {
+        // Some iOS versions interrupt the context on lock whatever the audio
+        // session says, but let a page that is playing take it straight back.
+        if ((ctx.state as string) === "interrupted") {
+          if (media.current?.paused === false) ctx.resume().catch(() => {});
+          else worn.current = true;
+        }
+        sync();
+      };
+      context.current = ctx;
+    }
+    return context.current;
   }
   function resume() {
     const m = media.current!;
+    if (oneElement && worn.current && mixer.current) {
+      rebuild();
+      return;
+    }
+    starting.current = m.currentTime;
+    // A connection lost while the phone slept leaves the element with an error or
+    // an abandoned request. Neither recovers from play() alone.
+    if (
+      m.error ||
+      (m.readyState < 3 &&
+        m.networkState === HTMLMediaElement.NETWORK_LOADING &&
+        Date.now() - received.current > 5000)
+    ) {
+      const at = m.currentTime;
+      received.current = Date.now();
+      m.load();
+      if (at) m.currentTime = at;
+    }
     const ctx = mixUrl ? context.current : null;
     if (
       ctx &&
@@ -642,8 +755,12 @@ function Player({
   }
   function toggle() {
     const m = media.current!;
-    if (m.paused) resume();
-    else m.pause();
+    if (silent()) resume();
+    else pause();
+  }
+  function pause() {
+    starting.current = null;
+    media.current!.pause();
   }
   function seek(t: number) {
     const m = media.current!;
@@ -663,6 +780,8 @@ function Player({
   useEffect(() => {
     let disposed = false;
     const m = media.current!;
+    received.current = Date.now();
+    worn.current = false;
     setMessage("");
     const elapsed = prepared.current?.node === m ? prepared.current.elapsed : 0;
     if (prepared.current?.node === m) {
@@ -671,19 +790,25 @@ function Player({
       prepared.current = null;
       setTime(m.currentTime);
       setDuration(m.duration);
-      setPaused(m.paused);
+      sync();
     } else {
       setTime(0);
-      setDuration(item.duration);
-      if (mixUrl) {
-        context.current ??= new AudioContext();
-        mixer.current = pianoMixer(context.current, m, sound);
-      }
+      // A recording loaded in advance has already reported its length.
+      setDuration(mixUrl && m.readyState ? m.duration : item.duration);
+      // An element can feed Web Audio only once, so it keeps its mixer.
+      if (mixUrl && !mixer.current)
+        mixer.current = pianoMixer(audioContext(), m, sound);
       setPaused(true);
       m.muted = volume === 0;
       m.volume = volume;
       m.defaultPlaybackRate = speed;
       m.playbackRate = speed;
+      if (seat.at && seat.take === take) {
+        m.currentTime = seat.at;
+        setTime(seat.at);
+        // The place is used once. Playing this recording again starts it over.
+        seat.at = undefined;
+      }
       resume();
     }
     if (pianist)
@@ -700,13 +825,134 @@ function Player({
         m.pause();
         m.removeAttribute("src");
         m.load();
+        mixer.current?.disconnect();
+        mixer.current = null;
       }
-      mixer.current?.disconnect();
-      mixer.current = null;
       engine.current?.dispose();
       engine.current = null;
     };
-  }, [item, mixUrl, pianist]);
+  }, [item, mixUrl, pianist, playerKey]);
+
+  useEffect(() => {
+    const node = upcoming.current;
+    return () => {
+      // It either became the player or is no longer the next recording.
+      if (node && node !== media.current) {
+        node.removeAttribute("src");
+        node.load();
+      }
+    };
+  }, [upcomingMix ?? upcomingId]);
+
+  useEffect(() => {
+    // Keeps iOS from interrupting the audio context when the screen locks.
+    const session = navigator.audioSession;
+    if (session) session.type = "playback";
+    const wake = () => {
+      const m = media.current;
+      if (document.hidden || !m) return;
+      // Retry a start that was refused while locked. Leave a real pause alone.
+      if (starting.current !== null || (!m.paused && silent()))
+        controls.current.resume();
+      else sync();
+    };
+    document.addEventListener("visibilitychange", wake);
+    window.addEventListener("pageshow", wake);
+    return () => {
+      document.removeEventListener("visibilitychange", wake);
+      window.removeEventListener("pageshow", wake);
+      if (session) session.type = "auto";
+    };
+  }, []);
+
+  function finish() {
+    if (continuous) step(1);
+    else {
+      pause();
+      seek(0);
+    }
+  }
+  function rebuild() {
+    // Commit now, so the new element starts within the tap that asked for it.
+    flushSync(() =>
+      setSeat({
+        name: "player " + Date.now(),
+        take,
+        at: media.current!.currentTime,
+      }),
+    );
+  }
+  const controls = useRef({ resume, pause, step, seek, finish, rebuild });
+  controls.current = { resume, pause, step, seek, finish, rebuild };
+  useEffect(() => {
+    if (!oneElement) return;
+    // Safari can stop a recording's clock while reporting that it plays. At the
+    // end of a journey its ended event then comes half a minute late.
+    let node: HTMLMediaElement | null = null;
+    let at = 0;
+    let since = 0;
+    const id = setInterval(() => {
+      const m = media.current;
+      const moving =
+        !m ||
+        m !== node ||
+        m.seeking ||
+        m.readyState < 3 ||
+        silent() ||
+        Math.abs(m.currentTime - at) > 0.05;
+      if (moving) {
+        node = m;
+        at = m?.currentTime ?? 0;
+        since = Date.now();
+        return;
+      }
+      const stopped = Date.now() - since;
+      if (stopped > 500 && m.currentTime > m.duration - 0.5) {
+        since = Date.now();
+        controls.current.finish();
+      } else if (stopped > 1500) {
+        since = Date.now();
+        controls.current.rebuild();
+      }
+    }, 250);
+    return () => clearInterval(id);
+  }, []);
+  useEffect(() => {
+    if (!navigator.mediaSession) return;
+    const session = navigator.mediaSession;
+    const handlers: [MediaSessionAction, MediaSessionActionHandler][] = [
+      ["play", () => controls.current.resume()],
+      ["pause", () => controls.current.pause()],
+      ["previoustrack", () => controls.current.step(-1)],
+      ["nexttrack", () => controls.current.step(1)],
+      ["seekto", (e) => controls.current.seek(e.seekTime ?? 0)],
+    ];
+    const set = (
+      action: MediaSessionAction,
+      handler: MediaSessionActionHandler | null,
+    ) => {
+      try {
+        session.setActionHandler(action, handler);
+      } catch {
+        /* Not every browser knows every action. */
+      }
+    };
+    for (const [action, handler] of handlers) set(action, handler);
+    return () => {
+      for (const [action] of handlers) set(action, null);
+      session.metadata = null;
+    };
+  }, []);
+  useEffect(() => {
+    if (!navigator.mediaSession) return;
+    const composer = item.mix ?? item.composer;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: item.title,
+      artist: pianist ? composer + " · " + pianist.name : composer,
+      album: "Voyage",
+      artwork: [{ src: new URL(image(item), location.href).href }],
+    });
+  }, [item, pianist]);
 
   useEffect(() => {
     setRequest(undefined);
@@ -717,6 +963,8 @@ function Player({
     if (!pending || !pianist || !nextId) return;
     const current = media.current!;
     const next = incoming.current!;
+    // Loading during the tap lets Safari play this element later.
+    if (oneElement) next.load();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     let promoted = false;
@@ -724,8 +972,7 @@ function Player({
 
     let nextMixer: typeof mixer.current = null;
     if (nextMix) {
-      context.current ??= new AudioContext();
-      nextMixer = pianoMixer(context.current, next, sound);
+      nextMixer = pianoMixer(audioContext(), next, sound);
     }
     incomingMixer.current = nextMixer;
     const cancel = () => controller.abort();
@@ -750,6 +997,7 @@ function Player({
           elapsed: engine.current?.elapsed ?? 0,
         };
         promoted = true;
+        setSeat({ name: incomingSeat });
         commitChoice(pending.to, pending.favorite);
       })
       .catch(() => {
@@ -832,17 +1080,42 @@ function Player({
       if (mixUrl) setDuration(event.currentTarget.duration);
     },
     playsInline: true,
-    onPause: () => setPaused(true),
+    onPlay: sync,
+    onPause: sync,
     onPlaying: () => {
+      received.current = Date.now();
       setMessage("");
-      setPaused(false);
+      sync();
+    },
+    onProgress: () => {
+      received.current = Date.now();
     },
     onError: () => {
+      // Keep the place in a recording that was playing when the network went away.
+      if (media.current?.error?.code === MediaError.MEDIA_ERR_NETWORK) {
+        setMessage("Playback unavailable. Check your connection.");
+        sync();
+        return;
+      }
       // A missing mix should never prevent normal stereo playback.
       if (mixUrl) setUnavailable((ids) => new Set(ids).add(recording));
-      else setMessage("This recording could not be loaded.");
+      else {
+        setMessage("This recording could not be loaded.");
+        sync();
+      }
     },
-    onTimeUpdate: () => setTime(media.current?.currentTime || 0),
+    onTimeUpdate: () => {
+      const m = media.current;
+      received.current = Date.now();
+      if (
+        m &&
+        !m.paused &&
+        starting.current !== null &&
+        Math.abs(m.currentTime - starting.current) > 1
+      )
+        starting.current = null;
+      setTime(m?.currentTime || 0);
+    },
     onEnded: () => {
       if (continuous) step(1);
     },
@@ -909,18 +1182,39 @@ function Player({
           <>
             {[
               <audio
-                key={mixUrl ?? recording}
+                key={playerKey}
                 crossOrigin={mixUrl ? "anonymous" : undefined}
                 {...attrs}
                 src={mixUrl ?? mediaBase + "/audio/" + recording + ".m4a"}
               />,
               nextId && (
                 <audio
-                  key={nextMix ?? nextId}
+                  key={incomingKey}
                   ref={incoming}
                   preload="auto"
                   crossOrigin={nextMix ? "anonymous" : undefined}
                   src={nextMix ?? mediaBase + "/audio/" + nextId + ".m4a"}
+                />
+              ),
+              // Sharing a key with the next track's player keeps this element, and
+              // what it has loaded, when that track begins.
+              upcomingId && (
+                <audio
+                  key={upcomingMix ?? upcomingId}
+                  ref={upcoming}
+                  preload="auto"
+                  crossOrigin={upcomingMix ? "anonymous" : undefined}
+                  src={
+                    upcomingMix ?? mediaBase + "/audio/" + upcomingId + ".m4a"
+                  }
+                  onError={(e) => {
+                    if (
+                      upcomingMix &&
+                      e.currentTarget.error?.code !==
+                        MediaError.MEDIA_ERR_NETWORK
+                    )
+                      setUnavailable((ids) => new Set(ids).add(upcomingId));
+                  }}
                 />
               ),
             ]}

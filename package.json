@@ -8,7 +8,7 @@
     "test:piano": "node tools/piano.mjs",
     "build": "tsc --noEmit && vite build && node tools/share.mjs",
     "preview": "vite preview",
-    "test": "node tools/links.mjs && node tools/originals.mjs && node tools/check.mjs && node tools/playback.mjs"
+    "test": "node tools/links.mjs && node tools/originals.mjs && node tools/check.mjs && node tools/background.mjs && node tools/playback.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",
