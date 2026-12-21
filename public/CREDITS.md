@@ -110,3 +110,11 @@ Original composition, programmed performance and electronic arrangement created 
 Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
 The samples were retuned, mixed, reverberated and encoded for Voyage.
 https://creativecommons.org/licenses/by/3.0/
+
+### A Billion Years to Reach You · Kilonova
+
+Voyage Originals, No. 8 · Solo piano in G minor and G major, 3/4
+Original composition, programmed performance and cinematic arrangement created with Claude (Anthropic) for Voyage. The interactive journey uses solo piano. Kilonova adds synthesized strings, cello, voices, glass, drums and sub bass to the original piano performance. Scene, camera and renderer were designed and programmed with Claude (Anthropic) for Voyage. Times, sizes and colors in the film are artistic.
+Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
+The samples were retuned, mixed, reverberated and encoded for Voyage.
+https://creativecommons.org/licenses/by/3.0/

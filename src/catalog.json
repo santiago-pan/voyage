@@ -424,5 +424,18 @@
       "#e78f69"
     ],
     "duration": 224.31733
+  },
+  {
+    "id": "a-billion-years-to-reach-you",
+    "title": "A Billion Years to Reach You",
+    "composer": "Voyage Originals",
+    "scene": "Binary Star",
+    "mood": "Yearning and radiant",
+    "colors": [
+      "#ffb765",
+      "#8fc6ff",
+      "#ffe1a3"
+    ],
+    "duration": 304.12
   }
 ]

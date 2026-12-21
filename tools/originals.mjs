@@ -14,7 +14,7 @@ try {
   const url = process.env.VOYAGE_URL || "http://127.0.0.1:5187/";
   await page.goto(url + "?page=originals");
   await page.locator(".card").first().waitFor();
-  assert.equal(await page.locator(".card").count(), 7);
+  assert.equal(await page.locator(".card").count(), 8);
   await page.waitForFunction(() =>
     [...document.images].every((i) => i.naturalWidth),
   );
@@ -26,6 +26,7 @@ try {
     ["where-the-river-meets-the-sky", 150],
     ["until-the-sun-touches-the-sea", 200],
     ["the-space-between-heartbeats", 138],
+    ["a-billion-years-to-reach-you", 150],
   ]) {
     await page.locator('a.card[href*="' + id + '"]').click();
     await page.waitForFunction(
