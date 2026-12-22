@@ -437,5 +437,18 @@
       "#ffe1a3"
     ],
     "duration": 304.12
+  },
+  {
+    "id": "after-the-last-light",
+    "title": "After the Last Light",
+    "composer": "Voyage Originals",
+    "scene": "Event Horizon",
+    "mood": "Vast and luminous",
+    "colors": [
+      "#ffab4a",
+      "#a9bdff",
+      "#d9562b"
+    ],
+    "duration": 463.344
   }
 ]

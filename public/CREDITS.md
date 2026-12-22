@@ -118,3 +118,11 @@ Original composition, programmed performance and cinematic arrangement created w
 Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
 The samples were retuned, mixed, reverberated and encoded for Voyage.
 https://creativecommons.org/licenses/by/3.0/
+
+### After the Last Light · Infall
+
+Voyage Originals, No. 9 · Solo piano in B minor and F-sharp major
+Original composition and programmed performance created with Claude (Anthropic) for Voyage. The interactive journey and Infall both use solo piano. Scene, camera and renderer were designed and programmed with Claude (Anthropic) for Voyage. The bent light, the shadow and the shifted colors around the black hole are calculated. Times, brightness, the storm inside and what lies at the center are artistic.
+Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
+The samples were retuned, mixed, reverberated and encoded for Voyage.
+https://creativecommons.org/licenses/by/3.0/

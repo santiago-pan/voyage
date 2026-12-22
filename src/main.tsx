@@ -64,6 +64,7 @@ const heartbeats = originals.find(
 const billion = originals.find(
   (s) => s.id === "a-billion-years-to-reach-you",
 )!;
+const lastLight = originals.find((s) => s.id === "after-the-last-light")!;
 const films: Item[] = [
   { ...catalog[1], scene: "Planetary", film: "planet" },
   { ...catalog[2], scene: "Deep Sky", film: "deep" },
@@ -83,6 +84,7 @@ const films: Item[] = [
     mix: "Cinematic mix",
     duration: 298.333,
   },
+  { ...lastLight, scene: "Infall", film: "infall", duration: 459.867 },
 ];
 // Long enough to buffer the next recording on a slow phone connection.
 const preloadSeconds = 30;
@@ -128,6 +130,7 @@ const filmSlugs: Record<string, string> = {
   "daybreak-passage": "daybreak-passage",
   "the-shoreless-sea": "the-shoreless-sea",
   kilonova: "kilonova",
+  infall: "infall",
 };
 // Earlier film links that now open another film.
 const filmAliases: Record<string, string> = {
