@@ -46,9 +46,10 @@ try {
   const search = page.url();
   await page.reload();
   await page.locator(".card").first().waitFor();
+  // His journeys and the film Deep Sky.
   assert.equal(
     await page.locator(".card").count(),
-    catalog.filter((item) => item.composer === "Frédéric Chopin").length,
+    catalog.filter((item) => item.composer === "Frédéric Chopin").length + 1,
   );
   await page.locator(".card").first().click();
   await button("Close player").click();
@@ -61,6 +62,7 @@ try {
   assert(movies.includes(base + "?film=the-shoreless-sea"));
   assert(movies.includes(base + "?film=kilonova"));
   assert(movies.includes(base + "?film=infall"));
+  assert(movies.includes(base + "?film=deep-sky"));
   assert(movies.includes(base + "?film=ground-in-c-minor-eclipse"));
   for (const target of [...movies, score]) {
     await page.goto(target);
@@ -100,6 +102,15 @@ try {
     await dialog.waitFor({ state: "hidden" });
     assert.equal(path(), target === score ? "?page=journeys" : "?page=cinema");
   }
+  // Deep Sky plays Chopin. Its earlier Clair de Lune link opens it too.
+  await page.goto(base + "?film=clair-de-lune-deep-sky");
+  await dialog.waitFor();
+  assert.match(await page.locator(".now").innerText(), /Nocturne[^]*Deep Sky/);
+  assert(
+    (await page.locator("video").getAttribute("src")).endsWith(
+      "/films/deep-sky.mp4",
+    ),
+  );
   // The earlier Ring Pass links open The Shoreless Sea.
   for (const old of ["ring-pass", "ring-pass-ii"]) {
     await page.goto(base + "?film=until-the-sun-touches-the-sea-" + old);

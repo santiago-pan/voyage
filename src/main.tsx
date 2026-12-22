@@ -65,9 +65,10 @@ const billion = originals.find(
   (s) => s.id === "a-billion-years-to-reach-you",
 )!;
 const lastLight = originals.find((s) => s.id === "after-the-last-light")!;
+const nocturne = catalog.find((s) => s.id === "nocturne-op9-1")!;
 const films: Item[] = [
   { ...catalog[1], scene: "Planetary", film: "planet" },
-  { ...catalog[2], scene: "Deep Sky", film: "deep" },
+  { ...nocturne, scene: "Deep Sky", film: "deep-sky", duration: 328.367 },
   { ...catalog[2], scene: "Milky Way", film: "milky" },
   { ...ground, scene: "Eclipse", film: "eclipse" },
   {
@@ -124,7 +125,7 @@ const pages = [
 ];
 const filmSlugs: Record<string, string> = {
   planet: "moonlight-sonata-planetary",
-  deep: "clair-de-lune-deep-sky",
+  "deep-sky": "deep-sky",
   milky: "clair-de-lune-milky-way",
   eclipse: "ground-in-c-minor-eclipse",
   "daybreak-passage": "daybreak-passage",
@@ -134,6 +135,7 @@ const filmSlugs: Record<string, string> = {
 };
 // Earlier film links that now open another film.
 const filmAliases: Record<string, string> = {
+  "clair-de-lune-deep-sky": "deep-sky",
   "until-the-sun-touches-the-sea-ring-pass": "the-shoreless-sea",
   "until-the-sun-touches-the-sea-ring-pass-ii": "the-shoreless-sea",
 };
@@ -210,7 +212,11 @@ function follow(action: () => void) {
 }
 function loadSaved(): string[] {
   try {
-    return JSON.parse(localStorage.getItem("voyage:saved") || "[]");
+    const ids: string[] = JSON.parse(
+      localStorage.getItem("voyage:saved") || "[]",
+    );
+    // Deep Sky was saved as "deep" while it played Clair de Lune.
+    return ids.map((id) => (id === "deep" ? "deep-sky" : id));
   } catch {
     return [];
   }

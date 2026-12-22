@@ -9,13 +9,13 @@
     "description": "Five minutes of stillness with Beethoven, somewhere among the stars."
   },
   {
-    "slug": "clair-de-lune-deep-sky",
-    "art": "deep",
+    "slug": "deep-sky",
+    "art": "deep-sky",
     "scene": "Deep Sky",
     "line": "Floating through deep space",
-    "song": "Clair de Lune · Ambient Cinema",
-    "title": "Deep Sky — float through deep space to Clair de lune",
-    "description": "Let Debussy carry you through the quiet light of a distant nebula."
+    "song": "Nocturne in B-flat minor · Ambient Cinema",
+    "title": "Deep Sky — float through deep space to a Chopin nocturne",
+    "description": "Let Chopin carry you through the quiet light of a distant nebula."
   },
   {
     "slug": "clair-de-lune-milky-way",

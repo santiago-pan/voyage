@@ -55,9 +55,11 @@ try {
   await page.locator("input").fill("chopin");
   assert.deepEqual(
     (await page.locator("article strong").allTextContents()).sort(),
+    // Cinema films appear under their scene. Deep Sky plays a Chopin nocturne.
     catalog
       .filter((item) => item.composer === "Frédéric Chopin")
       .map((item) => item.title)
+      .concat("Deep Sky")
       .sort(),
   );
   await page.locator(".save").first().click();

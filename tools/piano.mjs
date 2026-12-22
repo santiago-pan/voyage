@@ -124,7 +124,7 @@ try {
     await button(labels[selected]).getAttribute("aria-pressed"),
     "true",
   );
-  await page.goto(base + "?film=clair-de-lune-deep-sky");
+  await page.goto(base + "?film=deep-sky");
   await page.locator("video").waitFor();
   assert.equal(await sounds.count(), 0);
   assert.deepEqual(errors, []);
