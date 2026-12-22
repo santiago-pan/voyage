@@ -66,18 +66,9 @@ const billion = originals.find(
 )!;
 const lastLight = originals.find((s) => s.id === "after-the-last-light")!;
 const nocturne = catalog.find((s) => s.id === "nocturne-op9-1")!;
+// Cinema shows and plays the films in this order, strongest first.
 const films: Item[] = [
-  { ...catalog[1], scene: "Planetary", film: "planet" },
-  { ...nocturne, scene: "Deep Sky", film: "deep-sky", duration: 328.367 },
-  { ...catalog[2], scene: "Milky Way", film: "milky" },
-  { ...ground, scene: "Eclipse", film: "eclipse" },
-  {
-    ...heartbeats,
-    scene: "Daybreak Passage",
-    film: "daybreak-passage",
-    mix: "Electronic mix",
-  },
-  { ...sunset, scene: "The Shoreless Sea", film: "the-shoreless-sea" },
+  { ...lastLight, scene: "Infall", film: "infall", duration: 459.867 },
   {
     ...billion,
     scene: "Kilonova",
@@ -85,7 +76,17 @@ const films: Item[] = [
     mix: "Cinematic mix",
     duration: 298.333,
   },
-  { ...lastLight, scene: "Infall", film: "infall", duration: 459.867 },
+  { ...sunset, scene: "The Shoreless Sea", film: "the-shoreless-sea" },
+  {
+    ...heartbeats,
+    scene: "Daybreak Passage",
+    film: "daybreak-passage",
+    mix: "Electronic mix",
+  },
+  { ...catalog[2], scene: "Milky Way", film: "milky" },
+  { ...ground, scene: "Eclipse", film: "eclipse" },
+  { ...nocturne, scene: "Deep Sky", film: "deep-sky", duration: 328.367 },
+  { ...catalog[1], scene: "Planetary", film: "planet" },
 ];
 // Long enough to buffer the next recording on a slow phone connection.
 const preloadSeconds = 30;
