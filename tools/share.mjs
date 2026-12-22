@@ -156,6 +156,29 @@ check("/", null, null, "/");
 check("/", "unknown", null, "/");
 check("/assets/app.js", catalog[0].id, null, "/assets/app.js");
 await writeFile("dist/share-router.js", code);
+// Search engines find each journey and film here. Score mode and earlier film
+// links open the same pieces, so they stay out.
+const pages = [
+  "",
+  ...catalog.map(({ id }) => "?journey=" + id),
+  ...films.map(({ slug }) => "?film=" + slug),
+];
+await writeFile(
+  "dist/sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map((page) => `  <url><loc>${escape(base + page)}</loc></url>`).join("\n")}
+</urlset>
+`,
+);
+await writeFile(
+  "dist/robots.txt",
+  `User-agent: *
+Disallow:
+
+Sitemap: ${base}sitemap.xml
+`,
+);
 console.log(
   "Prepared homepage,",
   catalog.length,

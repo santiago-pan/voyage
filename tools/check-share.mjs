@@ -5,15 +5,18 @@ import { films, filmAliases } from "./films.mjs";
 const base = "https://voyage.pancarneiro.com/";
 const catalog = JSON.parse(await readFile("src/catalog.json", "utf8"));
 const client = await request.newContext({ userAgent: "LinkedInBot/1.0" });
+const types = {
+  jpg: /^image\/jpeg/,
+  html: /^text\/html/,
+  txt: /^text\/plain/,
+  xml: /^(text|application)\/xml/,
+};
 async function check(path, file) {
   const res = await client.get(base + path);
   assert.equal(res.status(), 200, path);
-  assert(
-    res
-      .headers()
-      ["content-type"].startsWith(
-        file.endsWith(".jpg") ? "image/jpeg" : "text/html",
-      ),
+  assert.match(
+    res.headers()["content-type"],
+    types[file.split(".").pop()],
     file,
   );
   assert(
@@ -26,6 +29,8 @@ try {
     ["", "index.html"],
     ["?page=quiet-classics", "index.html"],
     ["share/voyage.jpg", "share/voyage.jpg"],
+    ["robots.txt", "robots.txt"],
+    ["sitemap.xml", "sitemap.xml"],
   ];
   for (const { slug } of films)
     tasks.push(
@@ -43,7 +48,7 @@ try {
     );
   for (let i = 0; i < tasks.length; i += 6)
     await Promise.all(tasks.slice(i, i + 6).map((args) => check(...args)));
-  console.log("Verified", tasks.length, "live HTML and image responses");
+  console.log("Verified", tasks.length, "live pages, images and search files");
 } finally {
   await client.dispose();
 }
