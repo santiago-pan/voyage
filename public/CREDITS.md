@@ -128,3 +128,11 @@ Original composition and programmed performance created with Claude (Anthropic) 
 Piano samples by Alexander Holm, Salamander Grand Piano (Yamaha C5), CC BY 3.0.
 The samples were retuned, mixed, reverberated and encoded for Voyage.
 https://creativecommons.org/licenses/by/3.0/
+
+### You Were Here Before Me
+
+Voyage Originals, No. 10 · Solo piano in D minor, 6/8
+Original composition and programmed performance created with OpenAI Codex for Voyage.
+Salamander Grand Piano V3 (Yamaha C5) samples by Alexander Holm, CC BY 3.0.
+Retuned by Markus Fiedler, mixed, reverberated and encoded for Voyage.
+https://creativecommons.org/licenses/by/3.0/

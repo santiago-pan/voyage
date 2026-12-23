@@ -7,7 +7,7 @@
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=originals">Originals</a>
     &nbsp; · &nbsp;
-    <a href="https://voyage.pancarneiro.com/?page=journeys">All 34 journeys</a>
+    <a href="https://voyage.pancarneiro.com/?page=journeys">All 35 journeys</a>
     &nbsp; · &nbsp;
     <a href="https://voyage.pancarneiro.com/?page=cinema">Cinema</a>
   </p>
@@ -27,7 +27,7 @@ In **Voyage**, every star on the trail is a piano note. Watch it brighten as the
 
 ## The Voyage Ensemble
 
-Each of the [34 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage shows the virtual pianist’s name below the composer. Select the pianist’s name to see a portrait and read their story. You can browse all four profiles while the music continues. Choose how you’d like to listen from any profile.
+Each of the [35 interactive journeys](https://voyage.pancarneiro.com/?page=journeys) has four performances. When you start a piece, Voyage shows the virtual pianist’s name below the composer. Select the pianist’s name to see a portrait and read their story. You can browse all four profiles while the music continues. Choose how you’d like to listen from any profile.
 
 - **Surprise me** is the default. Voyage draws a different pianist for each new piece. Select it again to clear a favorite and hear another interpretation now.
 - **Play this piece** switches to the selected pianist at the same passage without changing your preference. If you’re paused, the new performance stays paused.
@@ -74,11 +74,11 @@ Interactive journeys start with **Intimate** unless you have a saved preference.
 | *F-sharp minor · 5:21* | *E minor · 3:44* |
 | A hook floats over a low pulse and returns as the sun sets. [*The Shoreless Sea*](https://voyage.pancarneiro.com/?film=the-shoreless-sea) flies it low over a planet’s icy rings, between towering blocks of ice. | The solo piano theme returns with bass and synths in [*Daybreak Passage*](https://voyage.pancarneiro.com/?film=daybreak-passage). |
 
-| [![An amber star and a blue star drawing one spiral of light](public/art/a-billion-years-to-reach-you.webp)](https://voyage.pancarneiro.com/?journey=a-billion-years-to-reach-you) | [![The shadow of a black hole ringed by bent light](public/art/after-the-last-light.webp)](https://voyage.pancarneiro.com/?journey=after-the-last-light) |
-|:---:|:---:|
-| [**A Billion Years to Reach You**](https://voyage.pancarneiro.com/?journey=a-billion-years-to-reach-you) | [**After the Last Light**](https://voyage.pancarneiro.com/?journey=after-the-last-light) |
-| *G minor to G major · 5:04* | *B minor to F-sharp major · 7:43* |
-| Two melodies circle closer until they meet on one note. In [*Kilonova*](https://voyage.pancarneiro.com/?film=kilonova) they are two dying stars, and the meeting makes gold. | A star ticks behind you as you fall into a black hole, slower and lower until it goes out. [*Infall*](https://voyage.pancarneiro.com/?film=infall) makes the same journey, and finds something after the dark. |
+| [![An amber star and a blue star drawing one spiral of light](public/art/a-billion-years-to-reach-you.webp)](https://voyage.pancarneiro.com/?journey=a-billion-years-to-reach-you) | [![The shadow of a black hole ringed by bent light](public/art/after-the-last-light.webp)](https://voyage.pancarneiro.com/?journey=after-the-last-light) | [![Two lights reflected on violet water](public/art/you-were-here-before-me.webp)](https://voyage.pancarneiro.com/?journey=you-were-here-before-me) |
+|:---:|:---:| :---: |
+| [**A Billion Years to Reach You**](https://voyage.pancarneiro.com/?journey=a-billion-years-to-reach-you) | [**After the Last Light**](https://voyage.pancarneiro.com/?journey=after-the-last-light) | [**You Were Here Before Me**](https://voyage.pancarneiro.com/?journey=you-were-here-before-me) |
+| *G minor to G major · 5:04* | *B minor to F-sharp major · 7:43* | *D minor · 4:55* |
+| Two melodies circle closer until they meet on one note. In [*Kilonova*](https://voyage.pancarneiro.com/?film=kilonova) they are two dying stars, and the meeting makes gold. | A star ticks behind you as you fall into a black hole, slower and lower until it goes out. [*Infall*](https://voyage.pancarneiro.com/?film=infall) makes the same journey, and finds something after the dark. | A four-note call comes back sooner with each phrase, until the echo begins to lead. |
 
 Copy the address bar to share a piece, a film, or even [a search for Chopin](https://voyage.pancarneiro.com/?search=Chopin). The link remembers the listening mode and starts at the beginning. Saved favorites stay in your browser.
 
@@ -117,7 +117,7 @@ The React and TypeScript player uses the media clock to synchronize Canvas anima
 | --- | --- |
 | `npm run build` | Type-check and build the site into `dist/` |
 | `npm run preview` | Preview the production build |
-| `npm run test:ensemble` | Check all 136 performances, pianist credits, queue changes and stereo fallback with the dev server running |
+| `npm run test:ensemble` | Check all 140 performances, pianist credits, queue changes and stereo fallback with the dev server running |
 | `npm run test:piano` | Check all three piano sounds across every journey in Chrome with the dev server running |
 | `npm test` | Test playback and navigation in Chrome with the dev server running |
 

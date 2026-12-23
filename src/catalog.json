@@ -450,5 +450,18 @@
       "#d9562b"
     ],
     "duration": 463.344
+  },
+  {
+    "id": "you-were-here-before-me",
+    "title": "You Were Here Before Me",
+    "composer": "Voyage Originals",
+    "scene": "Echoing Stars",
+    "mood": "Tender and luminous",
+    "colors": [
+      "#79dfff",
+      "#ffbc73",
+      "#b69bff"
+    ],
+    "duration": 294.89333
   }
 ]
