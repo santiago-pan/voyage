@@ -16,6 +16,7 @@ Run `npm run test:piano` against the local dev server or set `VOYAGE_URL` to the
 
 Phones stop a page soon after its music stops, so the next journey has to be ready before the current one ends.
 
+- `src/screenWake.ts` keeps the screen on while a journey plays, so a phone locks only when the listener locks it. The system drops the wake lock when the page is hidden, and the player asks again when it returns. Wake Lock needs HTTPS or localhost.
 - The player draws the next pianist early and loads that recording during the last 30 seconds. The same audio element becomes the next player. Chrome on Android drops background playback after 500 ms without a playing track.
 - Safari, and every browser on iOS, only plays an element that a tap has started. There the player keeps one element and changes its source.
 - `navigator.audioSession.type` is `playback` while the player is open, so iOS keeps the audio context running on lock. iOS 17.2 interrupts it anyway, and the player resumes it at once.

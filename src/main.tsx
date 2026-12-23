@@ -27,6 +27,7 @@ import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import { pianoMixer, preferredSound, pianoSource, sounds } from "./pianoSound";
+import { screenWake } from "./screenWake";
 import {
   drawPianist,
   loadFavorite,
@@ -885,6 +886,21 @@ function Player({
       if (session) session.type = "auto";
     };
   }, []);
+
+  const wake = useRef<ReturnType<typeof screenWake> | null>(null);
+  useEffect(() => {
+    const screen = (wake.current = screenWake());
+    return () => screen.dispose();
+  }, []);
+  useEffect(() => {
+    if (!paused) {
+      wake.current?.set(true);
+      return;
+    }
+    // Stay awake through the short pause while the next journey starts.
+    const id = setTimeout(() => wake.current?.set(false), 5000);
+    return () => clearTimeout(id);
+  }, [paused]);
 
   function finish() {
     if (continuous) step(1);

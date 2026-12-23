@@ -345,6 +345,51 @@ try {
     },
   );
 
+  check(
+    "screen stays on while playing",
+    async ({ page, open, advancing, button }) => {
+      await page.addInitScript(() => {
+        window.held = 0;
+        window.asked = 0;
+        // As in browsers, hiding the page releases the lock.
+        navigator.wakeLock.request = async () => {
+          window.asked++;
+          window.held++;
+          const lock = {
+            released: false,
+            release: async () => {
+              if (lock.released) return;
+              lock.released = true;
+              window.held--;
+            },
+          };
+          document.addEventListener("visibilitychange", () => {
+            if (document.hidden) lock.release();
+          });
+          return lock;
+        };
+      });
+      const held = (n) =>
+        page.waitForFunction((n) => window.held === n, n, { polling: 50 });
+      await open();
+      await held(1);
+      // A track change keeps the same lock.
+      await button("Next").click();
+      await advancing();
+      assert.equal(await page.evaluate(() => window.asked), 1);
+      await page.evaluate(() => window.lock(true));
+      await held(0);
+      await page.evaluate(() => window.lock(false));
+      await held(1);
+      await button("Pause").click();
+      await held(0);
+      await button("Play").click();
+      await held(1);
+      await button("Close player").click();
+      await held(0);
+    },
+  );
+
   // The button must mean what it says while a track is still loading.
   check(
     "play button while loading",
